@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EasyPrint — Print your documents in about a minute</title>
+    <meta
+      name="description"
+      content="A self-service printing kiosk. Scan the QR code with your phone, pick your files, and take your pages. No app, no computer, no waiting."
+    />
+    <meta name="theme-color" content="#0669b7" />
+
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="favicon.png" />
+    <link rel="stylesheet" href="assets/styles.css" />
+
+    <!-- The hero image is the largest thing on the page, so the browser is told
+         about it before it has finished reading the stylesheet. -->
+    <link rel="preload" as="image" href="assets/kiosk.webp" type="image/webp" />
+
+    <meta property="og:title" content="EasyPrint" />
+    <meta
+      property="og:description"
+      content="Scan, upload, print. Your documents in about a minute."
+    />
+    <meta property="og:type" content="website" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="#top" aria-label="EasyPrint — home">
+          <img
+            class="brand__mark"
+            src="assets/logo-blue.png"
+            width="256"
+            height="256"
+            alt=""
+          />
+          <span class="brand__name">EasyPrint</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Sections">
+          <a href="#how">How it works</a>
+          <a href="#why">Why people like it</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero ------------------------------------------------------------ -->
+      <section class="hero" id="top">
+        <div class="container hero__inner">
+          <div class="hero__copy">
+            <p class="eyebrow">Self-service printing</p>
+            <h1>Print your documents in about a minute.</h1>
+            <p class="lede">
+              Walk up to the kiosk, scan the QR code with your phone, and pick the files you want.
+              Your pages come out while you wait. No computer, no USB stick, and nobody to ask.
+            </p>
+
+            <div class="hero__actions">
+              <a class="button button--primary" href="#how">See how it works</a>
+              <a class="button button--quiet" href="#why">Why people like it</a>
+            </div>
+
+            <ul class="hero__points">
+              <li>No app to install</li>
+              <li>Files deleted after printing</li>
+              <li>Price shown before you pay</li>
+            </ul>
+          </div>
+
+          <div class="hero__visual">
+            <div class="stage">
+              <picture>
+                <source srcset="assets/kiosk.webp" type="image/webp" />
+                <img
+                  src="assets/kiosk.jpg"
+                  width="768"
+                  height="1365"
+                  alt="A free-standing printing kiosk with a large upright touchscreen, a card reader and a paper tray below it."
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works ---------------------------------------------------- -->
+      <section class="section" id="how">
+        <div class="container">
+          <header class="section__head reveal">
+            <p class="eyebrow">How it works</p>
+            <h2>Five simple steps.</h2>
+            <p class="section__lede">
+              Everything happens on your own phone and the kiosk screen. You never have to
+              hand your files to anyone.
+            </p>
+          </header>
+
+          <ol class="steps">
+            <li class="step reveal">
+              <span class="step__number" aria-hidden="true">1</span>
+              <h3>Scan</h3>
+              <p>
+                Point your camera at the QR code on the kiosk screen. There is nothing to
+                download.
+              </p>
+            </li>
+
+            <li class="step reveal">
+              <span class="step__number" aria-hidden="true">2</span>
+              <h3>Upload</h3>
+              <p>Choose files from your phone. Photos, PDFs and documents all work.</p>
+            </li>
+
+            <li class="step reveal">
+              <span class="step__number" aria-hidden="true">3</span>
+              <h3>Configure</h3>
+              <p>
+                Set the number of copies, one or two sides, and which pages you want.
+              </p>
+            </li>
+
+            <li class="step reveal">
+              <span class="step__number" aria-hidden="true">4</span>
+              <h3>Pay</h3>
+              <p>The price appears before anything prints. Pay right at the kiosk.</p>
+            </li>
+
+            <li class="step reveal">
+              <span class="step__number" aria-hidden="true">5</span>
+              <h3>Print</h3>
+              <p>
+                Your pages come out of the tray. Take them — your files are deleted
+                afterwards.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Benefits -------------------------------------------------------- -->
+      <section class="section section--tinted" id="why">
+        <div class="container">
+          <header class="section__head reveal">
+            <p class="eyebrow">Why people like it</p>
+            <h2>Made to be quick and quiet.</h2>
+          </header>
+
+          <ul class="cards">
+            <li class="card reveal">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <h3>It is fast</h3>
+              <p>
+                From scanning the QR code to holding your pages usually takes about a minute.
+              </p>
+            </li>
+
+            <li class="card reveal">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="M12 2.8 20 6v6c0 4.6-3.2 7.9-8 9.2C7.2 19.9 4 16.6 4 12V6Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="m8.8 12.2 2.3 2.3 4.1-4.6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <h3>It is private</h3>
+              <p>
+                Your files go straight from your phone to the printer, and they are deleted
+                once your pages are out.
+              </p>
+            </li>
+
+            <li class="card reveal">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="8.6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+                <path
+                  d="M12 6.8V12l3.4 2.2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <h3>No queue</h3>
+              <p>
+                You do not need to wait for someone free, or explain what you want. The kiosk
+                handles the whole job.
+              </p>
+            </li>
+
+            <li class="card reveal">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect
+                  x="7"
+                  y="2.6"
+                  width="10"
+                  height="18.8"
+                  rx="2.4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+                <path
+                  d="M10.8 5.6h2.4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <h3>Nothing to install</h3>
+              <p>
+                It works with the phone already in your pocket. No app, no account, no
+                sign-up.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Closing --------------------------------------------------------- -->
+      <section class="section closing">
+        <div class="container closing__inner reveal">
+          <h2>All you need is your phone.</h2>
+          <p>
+            Find a kiosk, scan the QR code on the screen, and your pages will be waiting for you a
+            minute later.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <a class="brand brand--footer" href="#top">
+          <img
+            class="brand__mark"
+            src="assets/logo-blue.png"
+            width="256"
+            height="256"
+            alt=""
+          />
+          <span class="brand__name">EasyPrint</span>
+        </a>
+        <p class="site-footer__note">Self-service document printing.</p>
+      </div>
+    </footer>
+
+    <script src="assets/main.js" defer></script>
+  </body>
+</html>

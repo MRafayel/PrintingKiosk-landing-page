@@ -1,2 +1,22 @@
-.DS_Store
+# Documentation and notes are local only: never committed
+*.md
+docs/
+
+# Dependencies and build output
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets and local config
+.env
+.env.*
+
+# Logs
 *.log
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/

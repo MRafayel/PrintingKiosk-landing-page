@@ -1,0 +1,333 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens: one blue, white, and a navy for depth.
+ *
+ * Blue means "the product": actions, live states, the thing to look at.
+ * Never use a second hue for decoration.
+ *
+ * Semantic colours swap with the nearest `data-theme="light|dark"` ancestor
+ * (the <Section theme> primitive sets it), so components use these and work
+ * on both without duplicated classes:
+ *
+ *   bg-canvas        section background
+ *   bg-tint          a quieter band or nested surface on the canvas
+ *   bg-card          card surface on the canvas
+ *   text-fg          primary text
+ *   text-muted       secondary text
+ *   text-faint       tertiary text, still >= 4.5:1 on canvas and card
+ *   border-hairline  default 1px divider; border-hairline-strong for emphasis
+ *   text-accent-ink  blue used as text; lightened on dark so it passes contrast
+ *   bg-accent-soft   blue wash behind highlights
+ *
+ * Fixed colours: blue, blue-deep, blue-bright, sky, navy, navy-deep, ink,
+ * white. Type: text-display (hero h1), text-title (section h2), text-lead,
+ * text-eyebrow. Spacing: py-section, h-header, px-gutter; max-w-page.
+ */
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-blue: #0669b7;
+  --color-blue-deep: #045b9f;
+  --color-blue-bright: #2b95e6;
+  --color-sky: #e7f4ff;
+  --color-navy: #092f4f;
+  --color-navy-deep: #05233c;
+  --color-ink: #172235;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --text-display: clamp(2.6rem, 1.25rem + 5.2vw, 5.25rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 700;
+  --text-title: clamp(2rem, 1.35rem + 2.6vw, 3.375rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.032em;
+  --text-title--font-weight: 700;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.55;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1rem;
+  --text-eyebrow--letter-spacing: 0.14em;
+  --text-eyebrow--font-weight: 600;
+
+  --radius-*: initial;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+  --radius-3xl: 2.25rem;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-card: 0 1px 2px rgb(9 47 79 / 0.05), 0 10px 28px -14px rgb(9 47 79 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(9 47 79 / 0.06), 0 22px 44px -18px rgb(9 47 79 / 0.3);
+  --shadow-device: 0 40px 80px -30px rgb(2 20 36 / 0.65), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --shadow-glow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 30px 90px -20px rgb(43 149 230 / 0.55);
+
+  --container-page: 76rem;
+
+  /* The header is a floating pill: `header-inset` from the top, `header-bar`
+     tall. `header` is the space content needs to clear it (scroll-mt-header). */
+  --spacing-header-inset: 0.625rem;
+  --spacing-header-bar: 3.5rem;
+  --spacing-header: calc(var(--spacing-header-inset) + var(--spacing-header-bar));
+  --spacing-gutter: 1.25rem;
+  /* Vertical padding of a section, capped by the viewport height so short,
+     wide screens do not spend a whole screen on padding. */
+  --spacing-section: clamp(4.5rem, min(3rem + 6vw, 14vh), 8rem);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-sine: cubic-bezier(0.37, 0, 0.63, 1);
+
+  --animate-rise-in: rise-in 800ms var(--ease-out-expo) both;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-caret: caret-blink 1.1s steps(1) infinite;
+  --animate-sweep: sweep 2.2s var(--ease-in-out-sine) infinite alternate;
+  --animate-pulse-ring: pulse-ring 2.4s var(--ease-out-expo) infinite;
+  --animate-bob: bob 7s var(--ease-in-out-sine) infinite alternate;
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes caret-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes sweep {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(var(--sweep-distance, 100%));
+    }
+  }
+
+  @keyframes bob {
+    from {
+      translate: 0 -0.5rem;
+    }
+    to {
+      translate: 0 0.5rem;
+    }
+  }
+
+  @keyframes pulse-ring {
+    from {
+      opacity: 0.6;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.22);
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-canvas: var(--theme-canvas);
+  --color-tint: var(--theme-tint);
+  --color-card: var(--theme-card);
+  --color-fg: var(--theme-fg);
+  --color-muted: var(--theme-muted);
+  --color-faint: var(--theme-faint);
+  --color-hairline: var(--theme-hairline);
+  --color-hairline-strong: var(--theme-hairline-strong);
+  --color-accent-ink: var(--theme-accent-ink);
+  --color-accent-soft: var(--theme-accent-soft);
+}
+
+@media (width >= 40rem) {
+  :root {
+    --spacing-gutter: 2rem;
+  }
+}
+
+@media (width >= 48rem) {
+  :root {
+    --spacing-header-inset: 1rem;
+    --spacing-header-bar: 4rem;
+  }
+}
+
+@layer base {
+  :root,
+  [data-theme="light"] {
+    --theme-canvas: #ffffff;
+    --theme-tint: #f3f8fd;
+    --theme-card: #ffffff;
+    --theme-fg: #172235;
+    --theme-muted: #4a5b70;
+    --theme-faint: #627287;
+    --theme-hairline: #dde7f1;
+    --theme-hairline-strong: #c3d5e6;
+    --theme-accent-ink: #0669b7;
+    --theme-accent-soft: #e7f4ff;
+  }
+
+  [data-theme="dark"] {
+    --theme-canvas: #05233c;
+    --theme-tint: #082c4b;
+    --theme-card: rgb(255 255 255 / 0.06);
+    --theme-fg: #ffffff;
+    --theme-muted: #bcd5ea;
+    --theme-faint: #94b4d0;
+    --theme-hairline: rgb(255 255 255 / 0.12);
+    --theme-hairline-strong: rgb(255 255 255 / 0.22);
+    --theme-accent-ink: #8ccbff;
+    --theme-accent-soft: rgb(140 203 255 / 0.14);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--spacing-header) + 1rem);
+    -webkit-text-size-adjust: 100%;
+    /* Wide screens get a slightly larger root, so the page fills them
+       instead of floating in empty margins. */
+    font-size: clamp(100%, 0.72rem + 0.3vw, 112.5%);
+  }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--theme-accent-ink);
+    outline-offset: 3px;
+    border-radius: 0.375rem;
+  }
+
+  ::selection {
+    background: var(--color-blue);
+    color: var(--color-white);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Staggered on-load entrance for the direct children of an element. */
+@utility reveal-stagger {
+  & > * {
+    animation: var(--animate-rise-in);
+  }
+  & > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+  & > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+  & > :nth-child(4) {
+    animation-delay: 240ms;
+  }
+  & > :nth-child(5) {
+    animation-delay: 320ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & > * {
+      animation: none;
+    }
+  }
+}
+
+/* Scroll-into-view entrance driven by <Reveal>; visible without JS or motion. */
+@utility reveal {
+  transition:
+    opacity 700ms var(--ease-out-expo),
+    translate 700ms var(--ease-out-expo);
+  &[data-revealed="false"] {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &[data-revealed="false"] {
+      opacity: 1;
+      translate: none;
+    }
+  }
+  @media print {
+    &[data-revealed="false"] {
+      opacity: 1;
+      translate: none;
+    }
+  }
+}
+
+/* A field of fine dots that fades out towards the edges of its box. */
+@utility dot-field {
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, black 20%, transparent 78%);
+}
+
+/* The hero's backdrop: brand blue falling into navy, lit from the top right. */
+@utility hero-sky {
+  background:
+    radial-gradient(90% 70% at 82% 8%, rgb(74 173 245 / 0.55) 0%, transparent 60%),
+    radial-gradient(70% 60% at 0% 100%, rgb(5 35 60 / 0.75) 0%, transparent 70%),
+    linear-gradient(160deg, #0a78cc 0%, #0669b7 34%, #075191 62%, #092f4f 100%);
+}
+
+/* Hides a scrollbar without stopping the scroll. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Stops looping decoration while its `data-idle="true"` ancestor is off screen. */
+@utility idle-pause {
+  [data-idle="true"] & {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

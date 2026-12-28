@@ -250,6 +250,10 @@ export const en: Content = {
     next: "Next question",
     how: "See how it works",
   },
+  notFound: {
+    title: "Page not found",
+    home: "Home page",
+  },
   footer: {
     note: "Self-service document printing.",
   },

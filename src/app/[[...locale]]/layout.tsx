@@ -1,25 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_Armenian } from "next/font/google";
 import { notFound } from "next/navigation";
 import { getContent } from "@/content";
 import { DEFAULT_LOCALE, LOCALES, localeFromSegments } from "@/content/locales";
 import { site } from "@/content/site";
+import { fontVariables } from "../fonts";
 import "../globals.css";
-
-/** Variable Inter with its optical-size axis, so large headings get the display cut. */
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin", "cyrillic"],
-  axes: ["opsz"],
-  display: "swap",
-});
-
-/** Inter has no Armenian letters; these stand in for them, in every weight. */
-const armenian = Noto_Sans_Armenian({
-  variable: "--font-armenian",
-  subsets: ["armenian"],
-  display: "swap",
-});
 
 /** Open Graph's name for each language. */
 const OPEN_GRAPH_LOCALES = { hy: "hy_AM", en: "en_US" } as const;
@@ -66,7 +51,7 @@ export default async function RootLayout({ children, params }: RouteProps & { ch
   if (!locale) notFound();
 
   return (
-    <html lang={locale} data-theme="light" className={`${inter.variable} ${armenian.variable}`}>
+    <html lang={locale} data-theme="light" className={fontVariables}>
       <body className="flex min-h-dvh flex-col overflow-x-clip">{children}</body>
     </html>
   );

@@ -172,5 +172,7 @@ export interface Content {
     /** The button under the questions that leads back to the steps. The one beside it, to the bot, is `telegram.cta`. */
     how: string;
   };
+  /** The page shown for an address that matches nothing: one line and the button home. */
+  notFound: { title: string; home: string };
   footer: { note: string };
 }

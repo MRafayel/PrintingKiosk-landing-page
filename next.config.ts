@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   reactStrictMode: true,
   images: { unoptimized: true },
+  // The page for addresses that match nothing is `app/global-not-found.tsx`: the root layout sits
+  // in a dynamic segment, so an ordinary `not-found.tsx` has no layout to render in.
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {

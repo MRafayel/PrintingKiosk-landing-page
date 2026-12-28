@@ -51,5 +51,3 @@ public/           images
 ```
 
 The page is published in Armenian (default, at `/`) and English (at `/en/`). To change wording, edit the files in `src/content/locales/`. To add a language, add a file there and list it in `src/content/locales.ts` and `src/content/index.ts`.
-
-Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.

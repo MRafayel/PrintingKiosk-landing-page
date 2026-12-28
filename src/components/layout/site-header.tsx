@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { TelegramPlane } from "@/components/ui/telegram-plane";
 import { Logo } from "@/components/ui/logo";
 import { useContent } from "@/content/content-provider";
-import { sectionIds } from "@/content/site";
+import { sectionIds, site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { PAPER_CEILING } from "@/lib/paper-marks";
 import { LanguageSwitch } from "./language-switch";
@@ -31,6 +31,7 @@ function toneUnder(header: HTMLElement): Tone {
  * A floating pill fixed near the top of the viewport. Clear at the top of
  * the page; once the page scrolls a glass layer eases in behind it. Its ink
  * follows the section it is over: white on blue and navy, navy on white.
+ * Its one button opens the Telegram bot.
  */
 export function SiteHeader() {
   const { header: copy, common } = useContent();
@@ -89,7 +90,8 @@ export function SiteHeader() {
             scrolled ? "opacity-100" : "opacity-0",
           )}
         />
-        <a href={`#${sectionIds.top}`} aria-label={common.home} className="-m-2 rounded-full p-2">
+        {/* A flex box, not a line of text: a line would leave room under the logo for letters' tails and lift it off the bar's middle. */}
+        <a href={`#${sectionIds.top}`} aria-label={common.home} className="-m-2 flex rounded-full p-2">
           <Logo tone={dark ? "white" : "blue"} className="transition-colors duration-300" />
         </a>
         <nav aria-label={copy.navLabel} className="max-lg:hidden">
@@ -108,8 +110,9 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-1.5 sm:gap-2.5">
           <LanguageSwitch />
-          <ButtonLink href={`#${sectionIds.telegram}`} size="sm" variant={dark ? "inverse" : "primary"}>
-            <TelegramPlane trigger="hover" className="size-[1.3em]" />
+          {/* Straight to the bot, in a new tab. */}
+          <ButtonLink href={site.telegramUrl} size="sm" variant={dark ? "inverse" : "primary"}>
+            <TelegramPlane trigger="header" className="size-[1.3em]" />
             <span className="max-sm:hidden">{copy.action}</span>
             {/* On the narrowest phones there is room for the icon alone. */}
             <span className="max-[23.75rem]:sr-only sm:hidden">{copy.actionShort}</span>

@@ -6,6 +6,7 @@ import { MinusIcon, PlusIcon } from "@/components/ui/icons";
 import { useContent } from "@/content/content-provider";
 import { cn } from "@/lib/cn";
 import { plural } from "@/lib/format";
+import { hapticTap } from "@/lib/haptics";
 import { SNAPPY_SPRING } from "@/lib/motion";
 
 /** Pages of the sample document the playground prints, and the most copies it offers. */
@@ -37,7 +38,8 @@ function Sheet({ doubleSided, depth }: { doubleSided: boolean; depth: number }) 
 /**
  * A working model of the kiosk's print settings: choose the sides and the
  * number of copies and watch the stacks of sheets change, with the same
- * arithmetic and the same "fewer sheets" line the kiosk shows.
+ * arithmetic and the same "fewer sheets" line the kiosk shows. On a phone
+ * each change gives a short tap (see `hapticTap`).
  */
 export function Playground() {
   const copy = useContent().features.playground;
@@ -66,7 +68,10 @@ export function Playground() {
                   key={side}
                   type="button"
                   aria-pressed={selected}
-                  onClick={() => setDoubleSided(index === 1)}
+                  onClick={() => {
+                    if (!selected) hapticTap();
+                    setDoubleSided(index === 1);
+                  }}
                   className={cn(
                     "relative cursor-pointer rounded-lg py-2.5 text-[0.8125rem] font-semibold transition-colors duration-200",
                     selected ? "text-accent-ink" : "text-muted hover:text-fg",
@@ -86,7 +91,10 @@ export function Playground() {
               type="button"
               aria-label={copy.fewer}
               disabled={copies <= 1}
-              onClick={() => setCopies((count) => count - 1)}
+              onClick={() => {
+                hapticTap();
+                setCopies((count) => count - 1);
+              }}
               className="grid size-9 cursor-pointer place-items-center rounded-full bg-fg/7 text-fg transition-[background-color,scale] duration-200 hover:bg-fg/12 active:scale-90 disabled:cursor-default disabled:opacity-35"
             >
               <MinusIcon />
@@ -98,7 +106,10 @@ export function Playground() {
               type="button"
               aria-label={copy.more}
               disabled={copies >= MAX_COPIES}
-              onClick={() => setCopies((count) => count + 1)}
+              onClick={() => {
+                hapticTap();
+                setCopies((count) => count + 1);
+              }}
               className="grid size-9 cursor-pointer place-items-center rounded-full bg-blue text-white transition-[background-color,scale] duration-200 hover:bg-blue-deep active:scale-90 disabled:cursor-default disabled:opacity-35"
             >
               <PlusIcon />

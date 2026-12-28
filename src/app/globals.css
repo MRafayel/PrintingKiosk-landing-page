@@ -67,6 +67,8 @@
   --shadow-lift: 0 2px 4px rgb(9 47 79 / 0.06), 0 22px 44px -18px rgb(9 47 79 / 0.3);
   --shadow-device: 0 40px 80px -30px rgb(2 20 36 / 0.65), 0 0 0 1px rgb(255 255 255 / 0.06);
   --shadow-glow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 30px 90px -20px rgb(43 149 230 / 0.55);
+  /* A soft lighter blue around a light block on a dark band (see <BandLight>). */
+  --shadow-halo: 0 0 2.25rem rgb(6 105 183 / 0.6);
 
   --container-page: 76rem;
 
@@ -99,6 +101,9 @@
   --animate-icon-lean: icon-lean 620ms var(--ease-in-out-sine);
   --animate-plane-roll: plane-roll 1.4s cubic-bezier(0.45, 0, 0.55, 1);
   --animate-plane-streak: plane-streak 0.5s linear 2;
+  /* The same flight without an end, as on the product's upload page. */
+  --animate-plane-roll-loop: plane-roll 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  --animate-plane-streak-loop: plane-streak 0.5s linear infinite;
 
   @keyframes rise-in {
     from {

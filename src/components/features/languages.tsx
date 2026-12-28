@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useContent } from "@/content/content-provider";
 import { kioskLanguages } from "@/content/site";
 import { cn } from "@/lib/cn";
+import { hapticTap } from "@/lib/haptics";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 import { usePageVisible } from "@/lib/use-page-visible";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
@@ -67,6 +68,7 @@ export function Languages() {
               lang={item.code}
               aria-pressed={selected}
               onClick={() => {
+                if (!selected) hapticTap();
                 setIndex(itemIndex);
                 setPicked(true);
               }}

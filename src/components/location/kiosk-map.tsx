@@ -9,6 +9,7 @@ import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import type { KioskMap as KioskMapHandle } from "./map";
+import { mapLinkProps, useTouchDevice } from "./map-link";
 
 /** How close to the viewport the map must be before it starts loading. */
 const LOAD_MARGIN = "600px 0px";
@@ -22,11 +23,10 @@ type Status = "waiting" | "ready" | "failed";
  * ring so the eye finds it. Pressing it opens the place in a maps app.
  */
 function Pin({ label }: { label: string }) {
+  const touchDevice = useTouchDevice();
   return (
     <a
-      href={site.location.pinHref}
-      target="_blank"
-      rel="noopener noreferrer"
+      {...mapLinkProps(site.location.pin, touchDevice)}
       aria-label={label}
       title={label}
       className="group relative flex cursor-pointer flex-col items-center rounded-full"

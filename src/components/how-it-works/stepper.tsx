@@ -6,6 +6,7 @@ import { useContent } from "@/content/content-provider";
 import { STEP_IDS, type StepId } from "@/content/schema";
 import { ProgressLine } from "@/components/ui/progress-line";
 import { cn } from "@/lib/cn";
+import { hapticTap } from "@/lib/haptics";
 import { useElementWidth } from "@/lib/use-fit-scale";
 import { usePageVisible } from "@/lib/use-page-visible";
 import { STAGE_LAYOUT, StagePlayer } from "./stage-player";
@@ -138,7 +139,11 @@ export function Stepper() {
               aria-selected={selected}
               aria-controls={PANEL_ID}
               tabIndex={selected ? 0 : -1}
-              onClick={() => setActive(index)}
+              onClick={() => {
+                // A step picked by hand can be felt on a phone.
+                if (!selected) hapticTap();
+                setActive(index);
+              }}
               className={cn(
                 "group relative shrink-0 cursor-pointer rounded-full text-left transition-[background-color,box-shadow] duration-300 lg:rounded-2xl",
                 "px-4 py-2.5 lg:px-5 lg:py-4",

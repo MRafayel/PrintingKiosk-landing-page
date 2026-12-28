@@ -11,6 +11,7 @@ import { TelegramPlane } from "@/components/ui/telegram-plane";
 import type { Content } from "@/content/schema";
 import { sectionIds, site } from "@/content/site";
 import { cn } from "@/lib/cn";
+import { hapticTap } from "@/lib/haptics";
 import { usePageVisible } from "@/lib/use-page-visible";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { FaqMark } from "./faq-icons";
@@ -63,7 +64,8 @@ interface FaqStackProps {
  * is off screen or the tab is hidden; under reduced motion it never moves
  * by itself and has no line. The arrows step through the questions by
  * hand, and pressing a folded row opens that question. Scrolling the page
- * does not move it.
+ * does not move it. On a phone each change of question gives a short tap
+ * (see `hapticTap`).
  *
  * Every answer stays in the page for search engines and screen readers.
  */
@@ -84,6 +86,13 @@ export function FaqStack({ titleId, content, botLabel }: FaqStackProps) {
   const count = items.length;
   const advancing = inView && pageVisible && !held && !reduceMotion;
 
+  /** Opens a question by hand. On a phone the change can be felt as well as seen. */
+  function show(index: number) {
+    if (index === active) return;
+    hapticTap();
+    setActive(index);
+  }
+
   // A newly opened question gets a full turn, however it was opened.
   useEffect(() => {
     progress.set(0);
@@ -95,7 +104,10 @@ export function FaqStack({ titleId, content, botLabel }: FaqStackProps) {
     const controls = animate(progress, 1, {
       duration: (1 - progress.get()) * HOLD_SECONDS,
       ease: "linear",
-      onComplete: () => setActive((current) => (current + 1) % count),
+      onComplete: () => {
+        hapticTap();
+        setActive((current) => (current + 1) % count);
+      },
     });
     return () => controls.stop();
   }, [advancing, active, count, progress]);
@@ -115,7 +127,7 @@ export function FaqStack({ titleId, content, botLabel }: FaqStackProps) {
     return Math.abs(place) === 1 ? "near" : "far";
   };
 
-  const step = (by: number) => setActive((current) => (current + by + count) % count);
+  const step = (by: number) => show((active + by + count) % count);
 
   return (
     // Only the stack and the buttons take the pointer, so the pages beside them can be hovered.
@@ -172,7 +184,7 @@ export function FaqStack({ titleId, content, botLabel }: FaqStackProps) {
                         <button
                           type="button"
                           aria-expanded={open}
-                          onClick={() => setActive(index)}
+                          onClick={() => show(index)}
                           className={cn("flex w-full items-center gap-4 text-left", !open && "cursor-pointer")}
                         >
                           <FaqMark icon={item.icon} />

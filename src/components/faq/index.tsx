@@ -6,13 +6,53 @@ import { FaqStack } from "./faq-stack";
 
 const TITLE_ID = "faq-title";
 
-/** Loose pages at the sides of the stack: where each sits, how it is turned and how fast it bobs. */
-const PAGES = [
+/** A loose page: where it sits in the section, how it is turned and how fast it bobs. */
+interface LoosePage {
+  left: string;
+  top: string;
+  rotate: number;
+  width: string;
+  seconds: number;
+}
+
+/** On wide screens: four pages at the sides of the stack. */
+const WIDE_PAGES: LoosePage[] = [
   { left: "5%", top: "20%", rotate: -16, width: "4.5rem", seconds: 7 },
   { left: "87%", top: "16%", rotate: 14, width: "5.5rem", seconds: 9 },
   { left: "11%", top: "66%", rotate: 10, width: "3.5rem", seconds: 8 },
   { left: "90%", top: "62%", rotate: -9, width: "4.25rem", seconds: 6.5 },
-] as const;
+];
+
+/**
+ * On phones the stack fills the width, so there are two small pages, in the
+ * free strip above it: one at each side of the upper arrow. Their tops are
+ * lengths, not shares of the section, so they stay clear of the header
+ * above and the cards below whatever the screen's height.
+ */
+const PHONE_PAGES: LoosePage[] = [
+  { left: "8%", top: "5.5rem", rotate: -14, width: "3rem", seconds: 7 },
+  { left: "76%", top: "4.5rem", rotate: 12, width: "3.5rem", seconds: 9 },
+];
+
+function LoosePages({ pages, className }: { pages: LoosePage[]; className: string }) {
+  return (
+    <div aria-hidden="true" className={`absolute inset-0 -z-10 ${className}`}>
+      {pages.map((page) => (
+        <PaperSheet
+          key={page.left}
+          width={page.width}
+          className="absolute animate-bob"
+          style={{
+            left: page.left,
+            top: page.top,
+            rotate: `${page.rotate}deg`,
+            animationDuration: `${page.seconds}s`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
 
 /**
  * Questions and answers, one open at a time (see <FaqStack>). It is the
@@ -20,8 +60,9 @@ const PAGES = [
  * bot) sit under the questions. The section is a footer's height short of
  * a full screen: at the end of the page it and the footer fill the view.
  *
- * On wide screens a few loose pages float at the sides; they print
- * themselves full when hovered (see <PaperSheet>).
+ * A few loose pages float beside the stack on wide screens and above it
+ * on phones (nothing between: there is no room for them). They print
+ * themselves full when hovered or touched (see <PaperSheet>).
  */
 interface FaqProps {
   content: Content["faq"];
@@ -43,21 +84,8 @@ export function Faq({ content, botLabel }: FaqProps) {
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[26rem] w-[min(52rem,100%)] -translate-1/2 rounded-full bg-blue-bright/16 blur-[110px]"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 max-xl:hidden">
-        {PAGES.map((page) => (
-          <PaperSheet
-            key={page.left}
-            width={page.width}
-            className="absolute animate-bob"
-            style={{
-              left: page.left,
-              top: page.top,
-              rotate: `${page.rotate}deg`,
-              animationDuration: `${page.seconds}s`,
-            }}
-          />
-        ))}
-      </div>
+      <LoosePages pages={WIDE_PAGES} className="max-xl:hidden" />
+      <LoosePages pages={PHONE_PAGES} className="sm:hidden" />
       <FaqStack titleId={TITLE_ID} content={content} botLabel={botLabel} />
     </section>
   );

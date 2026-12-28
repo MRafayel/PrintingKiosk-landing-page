@@ -4,6 +4,14 @@ import { cn } from "@/lib/cn";
 const TRIGGERS = {
   /** While the button it sits in (the nearest `group`) is hovered. */
   hover: { plane: "group-hover:animate-plane-roll", streak: "group-hover:animate-plane-streak" },
+  /**
+   * In the header. On phones, where nothing can be hovered, it flies without
+   * stopping; on larger screens, while the button is hovered.
+   */
+  header: {
+    plane: "max-sm:animate-plane-roll-loop sm:group-hover:animate-plane-roll",
+    streak: "max-sm:animate-plane-streak-loop sm:group-hover:animate-plane-streak",
+  },
   /** When the question it belongs to (the nearest `group/faq`) opens. */
   open: {
     plane: "group-data-[role=active]/faq:animate-plane-roll",
@@ -31,6 +39,8 @@ interface TelegramPlaneProps {
  * rolls once about its heading (up and to the right) while streaks of air
  * slide back along the same line, one after another. At rest it is the
  * plain mark. Under reduced motion it stays still.
+ *
+ * In the header on phones it keeps flying, at the upload page's own pace.
  */
 export function TelegramPlane({ trigger, delayMs = 0, className }: TelegramPlaneProps) {
   const classes = TRIGGERS[trigger];

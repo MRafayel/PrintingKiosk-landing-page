@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FocusEvent, type PointerEvent, type ReactNode } from "react";
+import { BLOCK_HALO } from "@/components/ui/band-light";
 import { ExternalIcon, PinIcon } from "@/components/ui/icons";
 import { useContent } from "@/content/content-provider";
 import { site } from "@/content/site";
@@ -8,6 +9,7 @@ import { cn } from "@/lib/cn";
 import { useElementWidth } from "@/lib/use-fit-scale";
 import { useMediaQuery } from "@/lib/use-media-query";
 import { CopyAddress } from "./copy-address";
+import { mapLinkProps, useTouchDevice } from "./map-link";
 
 /** From this width up the card floats over the map and rests closed; below it the card sits under the map, open. */
 const FLOATING_FROM = "(min-width: 48rem)";
@@ -46,6 +48,7 @@ export function LocationCard() {
   const address = useRef<HTMLDivElement>(null);
   const addressWidth = useElementWidth(address);
   const floating = useMediaQuery(FLOATING_FROM);
+  const touchDevice = useTouchDevice();
   const [engaged, setEngaged] = useState(false);
   const open = engaged || !floating;
 
@@ -80,6 +83,8 @@ export function LocationCard() {
       style={floating ? { width: open ? `${OPEN_WIDTH_REM}rem` : closedWidth } : undefined}
       className={cn(
         "overflow-hidden rounded-2xl border border-hairline bg-card text-fg shadow-lift",
+        // Under the map on phones, with the same light around it as the map has.
+        BLOCK_HALO,
         "transition-[width] duration-500 ease-out-expo max-md:mt-4 md:absolute md:bottom-6 md:left-6",
       )}
     >
@@ -104,9 +109,7 @@ export function LocationCard() {
               {site.location.maps.map((map) => (
                 <li key={map.name}>
                   <a
-                    href={map.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...mapLinkProps(map, touchDevice)}
                     className="group inline-flex h-10 items-center gap-1 rounded-full border border-hairline-strong pr-3 pl-4 text-sm font-semibold transition-colors duration-200 hover:border-blue hover:bg-blue hover:text-white"
                   >
                     {map.name}

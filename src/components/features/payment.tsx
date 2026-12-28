@@ -9,14 +9,15 @@ import { usePageVisible } from "@/lib/use-page-visible";
 import { usePhase } from "@/lib/use-phase";
 
 /** Script: the card reaches the terminal and is read (1), the payment is accepted (2), the receipt comes out (3). */
-const TIMES = [900, 2500, 3500] as const;
+const TIMES = [900, 2900, 3900] as const;
 const LOOP_REST_MS = 2600;
 /** The contactless field: how many waves leave the terminal while it reads the card, and how they are spaced. */
 const WAVES = [0, 1, 2] as const;
 const WAVE_SECONDS = 1.2;
 const WAVE_GAP_SECONDS = 0.3;
-/** The waves start once the card has arrived. */
-const CARD_ARRIVES_SECONDS = 0.35;
+/** How long the card takes to reach the terminal. The first wave leaves just after it has come to rest there. */
+const CARD_TRAVEL_SECONDS = 0.6;
+const FIRST_WAVE_SECONDS = CARD_TRAVEL_SECONDS + 0.08;
 
 /**
  * A card held to the terminal: waves spread from the terminal while it
@@ -60,16 +61,17 @@ export function Payment() {
         initial={false}
         animate={
           reading
-            ? { x: -96, y: -8, rotate: -8, opacity: 1 }
+            ? { x: -64, y: -22, rotate: -8, opacity: 1 }
             : { x: -168, y: 26, rotate: -20, opacity: phase === 0 ? 1 : 0 }
         }
-        transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
+        transition={{ duration: CARD_TRAVEL_SECONDS, ease: EASE_OUT_EXPO }}
       >
         <span className="h-2.5 w-4 rounded-[3px] bg-white/80" />
         <span className="h-1 w-12 rounded-full bg-white/60" />
       </motion.span>
 
-      {/* The contactless field, over the terminal's screen where the card is held, and in front of the card. */}
+      {/* The contactless field: centred on the terminal's screen, which the card covers while it is held
+          there, and drawn in front of the card. */}
       <span className="pointer-events-none absolute top-1/2 left-1/2 z-30 size-12 -translate-x-[calc(50%+1.25rem)] -translate-y-[calc(50%+1.375rem)]">
         {reading
           ? WAVES.map((wave) => (
@@ -77,11 +79,14 @@ export function Payment() {
                 key={wave}
                 className="absolute inset-0 rounded-full border-[2.5px] border-[#cfe8ff] shadow-[0_0_0.5rem_rgb(43_149_230/0.55)]"
                 initial={{ scale: 0.4, opacity: 0 }}
-                animate={{ scale: [0.4, 2.2], opacity: [0.95, 0] }}
+                // Each wave starts from nothing: while it waits its turn it shows its first keyframe,
+                // so a first keyframe that was already visible put a ring on screen before the card arrived.
+                animate={{ scale: [0.4, 0.55, 2.2], opacity: [0, 0.95, 0] }}
                 transition={{
                   duration: WAVE_SECONDS,
+                  times: [0, 0.12, 1],
                   ease: "easeOut",
-                  delay: CARD_ARRIVES_SECONDS + wave * WAVE_GAP_SECONDS,
+                  delay: FIRST_WAVE_SECONDS + wave * WAVE_GAP_SECONDS,
                   repeat: Infinity,
                 }}
               />

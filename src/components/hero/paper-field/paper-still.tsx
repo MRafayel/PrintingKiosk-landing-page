@@ -9,12 +9,13 @@ const PAGES = [
 ] as const;
 
 /**
- * The still version of the flying pages, for reduced motion and for
- * browsers without WebGL: a few sheets resting in the hero's sky.
+ * The still version of the loose pages, for reduced motion and for
+ * browsers without WebGL: a few sheets resting in the hero's sky, clear of
+ * the copy and behind the kiosk.
  */
 export function PaperStill() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 overflow-hidden max-lg:hidden">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden max-lg:hidden">
       {PAGES.map((page) => (
         <PaperSheet
           key={page.left}

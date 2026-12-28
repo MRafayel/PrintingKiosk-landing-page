@@ -2,24 +2,23 @@
 
 import { AnimatePresence, motion, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { hero } from "@/content/hero";
+import type { Content } from "@/content/schema";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 import { usePageVisible } from "@/lib/use-page-visible";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 /** How long each word stays before the next one rolls in. */
 const HOLD_MS = 2400;
-const { before, words, after } = hero.headline;
 
 /**
- * The hero <h1>: "Print your <word> in about a minute.", one part per line
- * and sized from the width of the copy column (its container), so the
- * longest line always fits. Screen readers and
- * search engines get the sentence with its first word; sighted visitors
- * see the word roll through the list while the headline is on screen.
- * Under reduced motion the first word simply stays.
+ * The hero <h1>: "<before> <word> <after>", one part per line and sized
+ * from the width of the copy column (its container), so the longest line
+ * always fits. Screen readers and search engines get the sentence with its
+ * first word; sighted visitors see the word roll through the list while
+ * the headline is on screen. Under reduced motion the first word stays.
  */
-export function HeroHeadline({ id }: { id: string }) {
+export function HeroHeadline({ id, headline }: { id: string; headline: Content["hero"]["headline"] }) {
+  const { before, words, after } = headline;
   const ref = useRef<HTMLHeadingElement>(null);
   const inView = useInView(ref);
   const pageVisible = usePageVisible();
@@ -31,7 +30,7 @@ export function HeroHeadline({ id }: { id: string }) {
     if (!rolling) return;
     const timer = window.setInterval(() => setIndex((current) => (current + 1) % words.length), HOLD_MS);
     return () => window.clearInterval(timer);
-  }, [rolling]);
+  }, [rolling, words.length]);
 
   return (
     <h1 ref={ref} id={id} className="text-display text-[clamp(2.1rem,10.6cqi,4.75rem)]">

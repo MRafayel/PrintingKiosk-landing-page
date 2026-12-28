@@ -4,12 +4,11 @@ import { AnimatePresence, motion, useInView } from "motion/react";
 import Image from "next/image";
 import { useRef } from "react";
 import { CheckIcon, CopyIcon, FileIcon, TrashIcon } from "@/components/ui/icons";
-import { telegram } from "@/content/telegram";
+import { useContent } from "@/content/content-provider";
+import { site } from "@/content/site";
 import { ARRIVE } from "@/lib/motion";
 import { usePageVisible } from "@/lib/use-page-visible";
 import { usePhase } from "@/lib/use-phase";
-
-const { chat } = telegram;
 
 /**
  * Script: the file is sent (1), the bot answers while it receives it (2),
@@ -21,6 +20,7 @@ const LOOP_REST_MS = 3200;
 
 /** The bot's one message, which it edits in place as the file moves along. */
 function StatusMessage({ phase }: { phase: number }) {
+  const { chat } = useContent().telegram;
   const counted = phase >= 3;
   const copied = phase >= 4;
   return (
@@ -67,6 +67,7 @@ function StatusMessage({ phase }: { phase: number }) {
  * rests on the finished exchange.
  */
 export function ChatDemo() {
+  const { chat } = useContent().telegram;
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.4 });
   const pageVisible = usePageVisible();
@@ -76,7 +77,7 @@ export function ChatDemo() {
     <div
       ref={ref}
       role="img"
-      aria-label={`${chat.botName} ${chat.botStatus}`}
+      aria-label={`${site.name} ${chat.botStatus}`}
       className="mx-auto w-full max-w-[24rem] overflow-hidden rounded-3xl bg-[#0b3558] text-ink shadow-glow"
     >
       <div aria-hidden="true">
@@ -85,7 +86,7 @@ export function ChatDemo() {
             <Image src="/images/logo-white.png" width={256} height={256} alt="" className="size-5.5" />
           </span>
           <p className="flex flex-col leading-tight">
-            <span className="text-[0.9375rem] font-semibold">{chat.botName}</span>
+            <span className="text-[0.9375rem] font-semibold">{site.name}</span>
             <span className="text-[0.75rem] text-white/60">{chat.botStatus}</span>
           </p>
         </header>

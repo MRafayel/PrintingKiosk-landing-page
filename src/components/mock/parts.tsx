@@ -22,7 +22,7 @@ export function StatusPill({ children, tone = "soft" }: { children: ReactNode; t
       layout
       transition={SNAPPY_SPRING}
       className={cn(
-        "inline-flex items-center gap-[3px] rounded-full px-[7px] py-[2px] text-[9.5px] font-bold whitespace-nowrap",
+        "inline-flex shrink-0 items-center gap-[3px] rounded-full px-[6px] py-[2px] text-[9px] font-bold whitespace-nowrap",
         tone === "soft" && "bg-sky text-blue",
         tone === "solid" && "bg-blue text-white",
         tone === "quiet" && "bg-ink/8 text-ink/60",

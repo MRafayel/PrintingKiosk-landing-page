@@ -4,22 +4,24 @@ import { AnimatePresence, motion } from "motion/react";
 import type { ReactNode } from "react";
 import { QrCode } from "@/components/mock/qr-code";
 import { CheckIcon, FileIcon, PrinterIcon } from "@/components/ui/icons";
-import { hero } from "@/content/hero";
+import type { Content } from "@/content/schema";
 import { EASE_OUT_EXPO } from "@/lib/motion";
-import { usePrintLoop, type PrintPhase } from "./print-loop";
+import { usePrintPhase, type PrintPhase } from "./print-loop";
 
-const { screen } = hero;
+type ScreenCopy = Content["hero"]["screen"];
 
 /** How long the progress bar takes to fill: the length of the printing phase. */
 const PRINT_SECONDS = 4;
 
 function Title({ children }: { children: ReactNode }) {
   return (
-    <p className="text-center text-[26px] leading-[1.1] font-extrabold tracking-[-0.03em] text-navy">{children}</p>
+    <p className="text-center text-[26px] leading-[1.15] font-extrabold tracking-[-0.03em] text-balance text-navy">
+      {children}
+    </p>
   );
 }
 
-function Printing() {
+function Printing({ screen }: { screen: ScreenCopy }) {
   return (
     <>
       <span className="grid size-[120px] place-items-center rounded-full bg-sky text-[58px] text-blue">
@@ -38,7 +40,7 @@ function Printing() {
   );
 }
 
-function Done() {
+function Done({ screen }: { screen: ScreenCopy }) {
   return (
     <>
       <motion.span
@@ -54,7 +56,7 @@ function Done() {
   );
 }
 
-function Scan() {
+function Scan({ screen }: { screen: ScreenCopy }) {
   return (
     <>
       <Title>{screen.scanTitle}</Title>
@@ -69,7 +71,7 @@ function Scan() {
   );
 }
 
-function Arriving() {
+function Arriving({ screen }: { screen: ScreenCopy }) {
   return (
     <>
       <Title>{screen.arrivingTitle}</Title>
@@ -87,12 +89,12 @@ function Arriving() {
             </span>
             <span className="min-w-0 flex-1 truncate text-[17px] font-bold text-ink">{file}</span>
             <motion.span
-              className="rounded-full bg-sky px-[10px] py-[3px] text-[13px] font-bold text-blue"
-              initial={{ opacity: 0, scale: 0.8 }}
+              className="grid size-[26px] shrink-0 place-items-center rounded-full bg-blue text-[15px] text-white"
+              initial={{ opacity: 0, scale: 0.5 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.35, ease: EASE_OUT_EXPO, delay: 0.85 + index * 0.9 }}
             >
-              {screen.ready}
+              <CheckIcon />
             </motion.span>
           </motion.li>
         ))}
@@ -101,7 +103,7 @@ function Arriving() {
   );
 }
 
-const SCREENS: Record<PrintPhase, () => ReactNode> = {
+const SCREENS: Record<PrintPhase, (props: { screen: ScreenCopy }) => ReactNode> = {
   printing: Printing,
   done: Done,
   scan: Scan,
@@ -113,8 +115,8 @@ const SCREENS: Record<PrintPhase, () => ReactNode> = {
  * and mapped onto the photographed screen by the stage. It follows the
  * hero's print loop, one screen per phase.
  */
-export function KioskScreen() {
-  const { phase } = usePrintLoop();
+export function KioskScreen({ screen }: { screen: ScreenCopy }) {
+  const phase = usePrintPhase();
   const Screen = SCREENS[phase];
 
   return (
@@ -128,7 +130,7 @@ export function KioskScreen() {
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
         >
-          <Screen />
+          <Screen screen={screen} />
         </motion.div>
       </AnimatePresence>
       {/* The glass: a soft reflection across the top corner. */}

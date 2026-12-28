@@ -3,12 +3,10 @@
 import { motion } from "motion/react";
 import { DoneMark, ScreenButton, ScreenTitle, TouchDot } from "@/components/mock/parts";
 import { MinusIcon, PlusIcon } from "@/components/ui/icons";
-import { stageCopy } from "@/content/how-it-works";
+import { useContent } from "@/content/content-provider";
 import { cn } from "@/lib/cn";
 import { SNAPPY_SPRING } from "@/lib/motion";
 import type { Stage, StageScreenProps } from "./types";
-
-const copy = stageCopy.setup;
 
 /** Script: double-sided (1), a second copy (2), one page left out (3), on to payment (4). */
 const TIMES = [1200, 2500, 3800, 5200] as const;
@@ -27,6 +25,7 @@ const PAGE_COUNT = 4;
 const SKIPPED_PAGE = 2;
 
 function Kiosk({ phase }: StageScreenProps) {
+  const copy = useContent().how.stage.setup;
   const doubleSided = phase >= 1;
   const copies = phase >= 2 ? 2 : 1;
   const touch = TOUCHES[Math.min(phase, TOUCHES.length - 1)];
@@ -110,6 +109,7 @@ function Kiosk({ phase }: StageScreenProps) {
 }
 
 function Phone() {
+  const copy = useContent().how.stage.setup;
   return (
     <div className="flex h-full flex-col items-center justify-center gap-[14px] px-[18px] text-center">
       <DoneMark size={46} />

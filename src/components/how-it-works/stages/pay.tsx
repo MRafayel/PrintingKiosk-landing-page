@@ -3,17 +3,16 @@
 import { motion } from "motion/react";
 import { DoneMark, FileRow, ScreenTitle } from "@/components/mock/parts";
 import { ContactlessIcon } from "@/components/ui/icons";
-import { stageCopy } from "@/content/how-it-works";
+import { useContent } from "@/content/content-provider";
 import { ARRIVE, EASE_OUT_EXPO } from "@/lib/motion";
 import type { Stage, StageScreenProps } from "./types";
-
-const copy = stageCopy.pay;
-const [first, second] = stageCopy.files;
 
 /** Script: the kiosk asks for the card (1), the card taps (2), paid (3), the receipt reaches the phone (4). */
 const TIMES = [1000, 2300, 3700, 5000] as const;
 
 function Kiosk({ phase }: StageScreenProps) {
+  const copy = useContent().how.stage.pay;
+  const [first, second] = useContent().how.stage.files;
   const paid = phase >= 3;
   return (
     <div className="flex h-full flex-col gap-[12px] px-[14px] pt-[26px] pb-[16px]">
@@ -74,6 +73,8 @@ function Cabinet({ phase }: StageScreenProps) {
 }
 
 function Phone({ phase }: StageScreenProps) {
+  const copy = useContent().how.stage.pay;
+  const [first, second] = useContent().how.stage.files;
   return (
     <div className="flex h-full flex-col gap-[10px] px-[13px] pt-[40px]">
       <ul className="flex flex-col gap-[7px] opacity-60">

@@ -2,12 +2,11 @@
 
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import Image from "next/image";
-import { useEffect } from "react";
-import { hero } from "@/content/hero";
+import { useEffect, useRef } from "react";
+import type { Content } from "@/content/schema";
 import { insetQuad, quadMatrix3d, type Quad } from "@/lib/homography";
 import { useFitScale } from "@/lib/use-fit-scale";
 import { KioskScreen } from "./kiosk-screen";
-import { usePrintLoop } from "./print-loop";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 /** Pixel size of the kiosk photograph; everything below is measured on it. */
@@ -24,8 +23,6 @@ const DISPLAY: Quad = insetQuad(DISPLAY_EDGE, 0.055, 0.032);
 /** Size the screen content is drawn at before it is mapped onto the display. */
 const SCREEN = { width: 270, height: 480 } as const;
 const SCREEN_TRANSFORM = quadMatrix3d(SCREEN.width, SCREEN.height, DISPLAY);
-/** The mouth of the paper tray in the photograph. */
-const TRAY = { left: 372, top: 742, width: 198, height: 8 } as const;
 
 /** Most the stage turns towards the pointer, in degrees. */
 const MAX_TURN = 5;
@@ -35,10 +32,10 @@ const TURN_SPRING = { stiffness: 90, damping: 18, mass: 0.6 } as const;
  * The kiosk photograph with its display alive: the screen content is drawn
  * flat and mapped onto the display in perspective, so the kiosk shows the
  * hero's print loop. The whole stage leans a few degrees towards the
- * pointer. It also marks where the tray is, for the flying pages.
+ * pointer.
  */
-export function KioskStage() {
-  const { paperSource, kioskFrame: frame } = usePrintLoop();
+export function KioskStage({ imageAlt, screen }: Pick<Content["hero"], "imageAlt" | "screen">) {
+  const frame = useRef<HTMLDivElement>(null);
   const scale = useFitScale(frame, PHOTO.width);
   const reduceMotion = useReducedMotion();
   const pointerX = useMotionValue(0);
@@ -70,7 +67,7 @@ export function KioskStage() {
       >
         <Image
           src="/images/kiosk.webp"
-          alt={hero.imageAlt}
+          alt={imageAlt}
           width={PHOTO.width}
           height={PHOTO.height}
           priority
@@ -95,9 +92,8 @@ export function KioskStage() {
             className="absolute top-0 left-0 origin-top-left"
             style={{ width: SCREEN.width, height: SCREEN.height, transform: SCREEN_TRANSFORM }}
           >
-            <KioskScreen />
+            <KioskScreen screen={screen} />
           </div>
-          <span ref={paperSource} className="absolute" style={TRAY} />
         </div>
       </motion.div>
     </div>

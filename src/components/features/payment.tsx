@@ -3,12 +3,10 @@
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
 import { CheckIcon, ContactlessIcon } from "@/components/ui/icons";
-import { features } from "@/content/features";
+import { useContent } from "@/content/content-provider";
 import { EASE_OUT_EXPO, SNAPPY_SPRING } from "@/lib/motion";
 import { usePageVisible } from "@/lib/use-page-visible";
 import { usePhase } from "@/lib/use-phase";
-
-const copy = features.payment;
 
 /** Script: the card reaches the terminal (1), paid (2), the receipt comes out (3). */
 const TIMES = [900, 1900, 2900] as const;
@@ -19,6 +17,7 @@ const LOOP_REST_MS = 2600;
  * under reduced motion it rests on the receipt.
  */
 export function Payment() {
+  const copy = useContent().features.payment;
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.5 });
   const pageVisible = usePageVisible();

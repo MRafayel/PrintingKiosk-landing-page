@@ -1,16 +1,26 @@
 /**
- * Facts about the site as a whole. The brand name, the bot address and the
- * section anchors live here and nowhere else.
+ * Facts that are the same in every language. The brand name, the bot
+ * address and where the kiosk stands live here and nowhere else.
  */
+const YANDEX_MAPS_URL = "https://yandex.com/maps/?pt=44.52978,40.20287&z=17&l=map";
+
 export const site = {
   name: "EasyPrint",
-  tagline: "Print your documents in about a minute",
-  description:
-    "A self-service printing kiosk. Scan the code with your phone, pick your files, pay by card and take your pages. No app, no computer, no waiting.",
   themeColor: "#0669b7",
   /** The Telegram bot that takes files ahead of a visit. */
   telegramUrl: "https://t.me/EasyPrintamBot",
-  footerNote: "Self-service document printing.",
+  /** Where the kiosk stands, and the same place in each maps app. */
+  location: {
+    latitude: 40.20287,
+    longitude: 44.52978,
+    maps: [
+      { name: "2GIS", href: "https://go.2gis.com/HP6Jf" },
+      { name: "Google Maps", href: "https://www.google.com/maps/dir/?api=1&destination=40.20287,44.52978" },
+      { name: "Yandex Maps", href: YANDEX_MAPS_URL },
+    ],
+    /** Where a press on the kiosk's pin leads. */
+    pinHref: YANDEX_MAPS_URL,
+  },
 } as const;
 
 /** Anchors of the page's sections, in page order. */
@@ -19,15 +29,16 @@ export const sectionIds = {
   how: "how",
   features: "features",
   telegram: "telegram",
+  location: "location",
   faq: "faq",
 } as const;
 
-/** Links shown in the header and the footer. */
-export const navLinks = [
-  { href: `#${sectionIds.how}`, label: "How it works" },
-  { href: `#${sectionIds.features}`, label: "Why it's easy" },
-  { href: `#${sectionIds.faq}`, label: "Questions" },
+/**
+ * The kiosk's welcome screen in each language it speaks. These are samples
+ * of the product, shown as they are whatever language the page is in.
+ */
+export const kioskLanguages = [
+  { code: "hy", name: "Հայերեն", sample: "Տպեք հեռախոսից", action: "Սկսել" },
+  { code: "ru", name: "Русский", sample: "Печать с телефона", action: "Начать печать" },
+  { code: "en", name: "English", sample: "Print from your phone", action: "Start printing" },
 ] as const;
-
-/** The header's one button. */
-export const headerAction = { href: `#${sectionIds.telegram}`, label: "Send from Telegram" } as const;

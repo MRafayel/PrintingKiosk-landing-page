@@ -3,16 +3,14 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { MinusIcon, PlusIcon } from "@/components/ui/icons";
-import { features } from "@/content/features";
+import { useContent } from "@/content/content-provider";
 import { cn } from "@/lib/cn";
+import { plural } from "@/lib/format";
 import { SNAPPY_SPRING } from "@/lib/motion";
 
-const copy = features.playground;
-
-/** "1 page" / "2 pages": a count with the right form of its word. */
-function counted(count: number, [one, many]: readonly [string, string]): string {
-  return `${count} ${count === 1 ? one : many}`;
-}
+/** Pages of the sample document the playground prints, and the most copies it offers. */
+const PAGES = 6;
+const MAX_COPIES = 4;
 
 /** One printed sheet; a two-sided one shows the corner of its back turned over. */
 function Sheet({ doubleSided, depth }: { doubleSided: boolean; depth: number }) {
@@ -42,11 +40,12 @@ function Sheet({ doubleSided, depth }: { doubleSided: boolean; depth: number }) 
  * arithmetic and the same "fewer sheets" line the kiosk shows.
  */
 export function Playground() {
+  const copy = useContent().features.playground;
   const [doubleSided, setDoubleSided] = useState(false);
   const [copies, setCopies] = useState(1);
-  const sheetsPerCopy = doubleSided ? Math.ceil(copy.pages / 2) : copy.pages;
+  const sheetsPerCopy = doubleSided ? Math.ceil(PAGES / 2) : PAGES;
   const sheets = sheetsPerCopy * copies;
-  const saved = (copy.pages - Math.ceil(copy.pages / 2)) * copies;
+  const saved = (PAGES - Math.ceil(PAGES / 2)) * copies;
 
   return (
     <div className="grid w-full gap-6 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:items-center">
@@ -98,7 +97,7 @@ export function Playground() {
             <button
               type="button"
               aria-label={copy.more}
-              disabled={copies >= copy.maxCopies}
+              disabled={copies >= MAX_COPIES}
               onClick={() => setCopies((count) => count + 1)}
               className="grid size-9 cursor-pointer place-items-center rounded-full bg-blue text-white transition-[background-color,scale] duration-200 hover:bg-blue-deep active:scale-90 disabled:cursor-default disabled:opacity-35"
             >
@@ -134,8 +133,8 @@ export function Playground() {
         </div>
         <div className="text-center" aria-live="polite">
           <p className="text-[0.9375rem] font-semibold">
-            {counted(copy.pages, copy.pagesWord)} × {counted(copies, copy.copiesWord)} ={" "}
-            <span className="text-accent-ink">{counted(sheets, copy.sheetsWord)}</span>
+            {plural(PAGES, copy.pages)} × {plural(copies, copy.copies)} ={" "}
+            <span className="text-accent-ink">{plural(sheets, copy.sheets)}</span>
           </p>
           <p
             className={cn(
@@ -143,7 +142,7 @@ export function Playground() {
               doubleSided ? "opacity-100" : "opacity-0",
             )}
           >
-            {copy.saved(saved)}
+            {plural(saved, copy.saved)}
           </p>
         </div>
       </div>

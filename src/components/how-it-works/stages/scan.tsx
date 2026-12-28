@@ -4,16 +4,15 @@ import { motion } from "motion/react";
 import { QrCode } from "@/components/mock/qr-code";
 import { ScreenButton, ScreenTitle } from "@/components/mock/parts";
 import { UploadIcon } from "@/components/ui/icons";
-import { stageCopy } from "@/content/how-it-works";
+import { useContent } from "@/content/content-provider";
 import { ARRIVE } from "@/lib/motion";
 import type { Stage, StageScreenProps } from "./types";
-
-const copy = stageCopy.scan;
 
 /** Script: the camera finds the code (1), locks on (2), the link is tapped (3). */
 const TIMES = [1300, 2700, 4300] as const;
 
 function Kiosk() {
+  const copy = useContent().how.stage.scan;
   return (
     <div className="flex h-full flex-col items-center gap-[16px] px-[16px] pt-[30px]">
       <ScreenTitle className="text-center text-[19px]">{copy.kioskTitle}</ScreenTitle>
@@ -61,6 +60,7 @@ function Viewfinder({ locked }: { locked: boolean }) {
 }
 
 function Phone({ phase }: StageScreenProps) {
+  const { scan: copy, choose } = useContent().how.stage;
   const found = phase >= 2;
   return (
     <div className="relative flex h-full flex-col items-center bg-[#0d1722]">
@@ -96,10 +96,10 @@ function Phone({ phase }: StageScreenProps) {
         animate={{ opacity: phase >= 3 ? 1 : 0 }}
         transition={{ duration: 0.5, delay: 0.35 }}
       >
-        <ScreenTitle className="text-[15px]">{stageCopy.choose.phoneTitle}</ScreenTitle>
+        <ScreenTitle className="text-[15px]">{choose.phoneTitle}</ScreenTitle>
         <ScreenButton>
           <UploadIcon className="mr-[6px] text-[14px]" />
-          {stageCopy.choose.button}
+          {choose.button}
         </ScreenButton>
       </motion.div>
     </div>

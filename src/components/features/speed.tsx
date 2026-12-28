@@ -2,11 +2,9 @@
 
 import { animate, motion, useInView, useMotionValue, useMotionValueEvent, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { features } from "@/content/features";
+import { useContent } from "@/content/content-provider";
 import { usePageVisible } from "@/lib/use-page-visible";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
-
-const copy = features.speed;
 
 /** The minute the dial stands for, and how long one lap of it takes on the page. */
 const SECONDS_SHOWN = 60;
@@ -22,6 +20,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
  * under reduced motion it rests on the full minute.
  */
 export function Speed() {
+  const copy = useContent().features.speed;
   const ref = useRef<HTMLDivElement>(null);
   const seconds = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { amount: 0.5 });
@@ -75,7 +74,7 @@ export function Speed() {
           <span className="mt-1 text-[0.75rem] font-semibold text-faint">{copy.unit}</span>
         </p>
       </div>
-      <ol className="flex gap-1.5">
+      <ol className="flex flex-wrap justify-center gap-1.5">
         {copy.stages.map((name, index) => (
           <li
             key={name}

@@ -1,16 +1,16 @@
 "use client";
 
-import { animate, motion, useInView, useMotionValue, type MotionValue } from "motion/react";
+import { animate, useInView, useMotionValue } from "motion/react";
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { howItWorks, type StepId } from "@/content/how-it-works";
+import { useContent } from "@/content/content-provider";
+import { STEP_IDS, type StepId } from "@/content/schema";
+import { ProgressLine } from "@/components/ui/progress-line";
 import { cn } from "@/lib/cn";
 import { useElementWidth } from "@/lib/use-fit-scale";
 import { usePageVisible } from "@/lib/use-page-visible";
 import { STAGE_LAYOUT, StagePlayer } from "./stage-player";
 import { STAGES } from "./stages";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
-
-const { steps, stepListLabel } = howItWorks;
 
 /** How long each step stays up before the next one, in seconds. */
 const STEP_SECONDS = 7.5;
@@ -38,18 +38,6 @@ function tabId(id: StepId): string {
   return `how-tab-${id}`;
 }
 
-/** The line under a step that fills while its scene plays. */
-function StepProgress({ progress }: { progress: MotionValue<number> }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="absolute inset-x-4 bottom-0 h-0.5 overflow-hidden rounded-full bg-blue/15 lg:inset-x-5"
-    >
-      <motion.span className="absolute inset-0 origin-left bg-blue" style={{ scaleX: progress }} />
-    </span>
-  );
-}
-
 /**
  * The five steps as tabs beside one animated stage. The stage plays the
  * active step's scene when it scrolls into view and moves on to the next
@@ -58,6 +46,8 @@ function StepProgress({ progress }: { progress: MotionValue<number> }) {
  * advances by itself and each scene shows its finished state.
  */
 export function Stepper() {
+  const { steps: stepCopy, stepListLabel } = useContent().how;
+  const steps = STEP_IDS.map((id) => ({ id, ...stepCopy[id] }));
   const panel = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const tabs = useRef(new Map<StepId, HTMLButtonElement>());
@@ -88,7 +78,7 @@ export function Stepper() {
     const controls = animate(progress, 1, {
       duration: (1 - progress.get()) * STEP_SECONDS,
       ease: "linear",
-      onComplete: () => setActive((current) => (current + 1) % steps.length),
+      onComplete: () => setActive((current) => (current + 1) % STEP_IDS.length),
     });
     return () => controls.stop();
   }, [advancing, active, plays, progress]);
@@ -96,18 +86,18 @@ export function Stepper() {
   // On narrow screens the steps are one scrolling row: keep the active one in sight.
   useEffect(() => {
     const row = list.current;
-    const tab = tabs.current.get(steps[active].id);
+    const tab = tabs.current.get(STEP_IDS[active]);
     if (!row || !tab || row.scrollWidth <= row.clientWidth) return;
     const left = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
     row.scrollTo({ left, behavior: reduceMotion ? "auto" : "smooth" });
   }, [active, reduceMotion]);
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    const next = targetIndex(event.key, active, steps.length);
+    const next = targetIndex(event.key, active, STEP_IDS.length);
     if (next === null) return;
     event.preventDefault();
     setActive(next);
-    tabs.current.get(steps[next].id)?.focus();
+    tabs.current.get(STEP_IDS[next])?.focus();
   }
 
   function onPointer(event: PointerEvent<HTMLDivElement>, inside: boolean) {
@@ -184,7 +174,7 @@ export function Stepper() {
                   <span className="block pt-2 pb-1 pl-10 text-[0.9375rem] leading-relaxed text-muted">{item.body}</span>
                 </span>
               </span>
-              {selected ? <StepProgress progress={progress} /> : null}
+              {selected ? <ProgressLine progress={progress} className="inset-x-4 bottom-0 lg:inset-x-5" /> : null}
             </button>
           );
         })}
@@ -192,28 +182,35 @@ export function Stepper() {
 
       <p className="min-h-[3.25rem] text-[0.9375rem] leading-relaxed text-muted lg:hidden">{step.body}</p>
 
-      <div
-        ref={panel}
-        id={PANEL_ID}
-        role="tabpanel"
-        aria-labelledby={tabId(step.id)}
-        data-theme="dark"
-        data-idle={!playing}
-        className="relative overflow-hidden rounded-3xl bg-[radial-gradient(120%_90%_at_70%_0%,#0d4f86_0%,#082c4b_48%,#05233c_100%)] shadow-lift"
-        style={{ height: layout.height * (scale ?? 1) }}
-      >
-        <div aria-hidden="true" className="dot-field absolute inset-0 text-white/20" />
+      <div className="relative">
+        {/* A soft blue light behind the stage. */}
         <div
-          className="absolute top-0 left-1/2 origin-top transition-opacity duration-300"
-          style={{
-            width: layout.width,
-            height: layout.height,
-            marginLeft: -layout.width / 2,
-            transform: `scale(${scale ?? 1})`,
-            opacity: scale === null ? 0 : 1,
-          }}
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-x-8 -inset-y-10 -z-10 rounded-full bg-blue-bright/28 blur-[90px]"
+        />
+        <div
+          ref={panel}
+          id={PANEL_ID}
+          role="tabpanel"
+          aria-labelledby={tabId(step.id)}
+          data-theme="dark"
+          data-idle={!playing}
+          className="relative overflow-hidden rounded-3xl bg-[radial-gradient(120%_90%_at_70%_0%,#0d4f86_0%,#082c4b_48%,#05233c_100%)] shadow-lift"
+          style={{ height: layout.height * (scale ?? 1) }}
         >
-          <StagePlayer key={`${step.id}-${plays}`} stage={STAGES[step.id]} playing={playing} narrow={narrow} />
+          <div aria-hidden="true" className="dot-field absolute inset-0 text-white/20" />
+          <div
+            className="absolute top-0 left-1/2 origin-top transition-opacity duration-300"
+            style={{
+              width: layout.width,
+              height: layout.height,
+              marginLeft: -layout.width / 2,
+              transform: `scale(${scale ?? 1})`,
+              opacity: scale === null ? 0 : 1,
+            }}
+          >
+            <StagePlayer key={`${step.id}-${plays}`} stage={STAGES[step.id]} playing={playing} narrow={narrow} />
+          </div>
         </div>
       </div>
     </div>

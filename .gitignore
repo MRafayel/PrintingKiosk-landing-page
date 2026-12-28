@@ -1,5 +1,6 @@
-# Documentation and notes are local only: never committed
+# Notes are local only: never committed. The README is the one public document.
 *.md
+!/README.md
 docs/
 
 # Dependencies and build output

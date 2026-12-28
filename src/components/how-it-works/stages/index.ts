@@ -1,4 +1,4 @@
-import type { StepId } from "@/content/how-it-works";
+import type { StepId } from "@/content/schema";
 import { chooseStage } from "./choose";
 import { payStage } from "./pay";
 import { scanStage } from "./scan";

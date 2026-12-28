@@ -2,10 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ButtonLink } from "@/components/ui/button";
-import { Logo } from "@/components/ui/logo";
 import { TelegramIcon } from "@/components/ui/icons";
-import { headerAction, navLinks, sectionIds, site } from "@/content/site";
+import { Logo } from "@/components/ui/logo";
+import { useContent } from "@/content/content-provider";
+import { sectionIds } from "@/content/site";
 import { cn } from "@/lib/cn";
+import { PAPER_CEILING } from "@/lib/paper-marks";
+import { LanguageSwitch } from "./language-switch";
 
 /** Scroll distance after which the bar gets its glass backing. */
 const SCROLLED_AFTER_PX = 12;
@@ -30,6 +33,7 @@ function toneUnder(header: HTMLElement): Tone {
  * follows the section it is over: white on blue and navy, navy on white.
  */
 export function SiteHeader() {
+  const { header: copy, common } = useContent();
   const header = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [tone, setTone] = useState<Tone>("dark");
@@ -57,6 +61,12 @@ export function SiteHeader() {
   }, []);
 
   const dark = tone === "dark";
+  const links = [
+    { href: `#${sectionIds.how}`, label: copy.how },
+    { href: `#${sectionIds.features}`, label: copy.features },
+    { href: `#${sectionIds.location}`, label: copy.location },
+    { href: `#${sectionIds.faq}`, label: copy.faq },
+  ];
 
   return (
     <header
@@ -65,9 +75,10 @@ export function SiteHeader() {
       className="pointer-events-none fixed inset-x-0 top-header-inset z-50 px-2.5 text-fg sm:px-4"
     >
       <div
+        {...PAPER_CEILING}
         className={cn(
           "pointer-events-auto relative mx-auto flex h-header-bar max-w-[calc(var(--container-page)-2*var(--spacing-gutter)+3rem)]",
-          "items-center justify-between gap-3 rounded-full pr-2 pl-4 md:pl-6",
+          "items-center justify-between gap-2 rounded-full pr-2 pl-4 md:pl-6",
         )}
       >
         <span
@@ -78,13 +89,13 @@ export function SiteHeader() {
             scrolled ? "opacity-100" : "opacity-0",
           )}
         />
-        <a href={`#${sectionIds.top}`} aria-label={`${site.name} home`} className="-m-2 rounded-full p-2">
+        <a href={`#${sectionIds.top}`} aria-label={common.home} className="-m-2 rounded-full p-2">
           <Logo tone={dark ? "white" : "blue"} className="transition-colors duration-300" />
         </a>
-        <nav aria-label="Sections">
+        <nav aria-label={copy.navLabel} className="max-lg:hidden">
           <ul className="flex items-center gap-0.5">
-            {navLinks.map((link) => (
-              <li key={link.href} className="max-md:hidden">
+            {links.map((link) => (
+              <li key={link.href}>
                 <a
                   href={link.href}
                   className="inline-flex h-10 items-center rounded-full px-3.5 text-[0.9375rem] font-medium text-fg/85 transition-colors duration-200 hover:bg-fg/8 hover:text-fg"
@@ -93,14 +104,17 @@ export function SiteHeader() {
                 </a>
               </li>
             ))}
-            <li className="ml-1.5">
-              <ButtonLink href={headerAction.href} size="sm" variant={dark ? "inverse" : "primary"}>
-                <TelegramIcon className="text-[1.1em]" />
-                {headerAction.label}
-              </ButtonLink>
-            </li>
           </ul>
         </nav>
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <LanguageSwitch />
+          <ButtonLink href={`#${sectionIds.telegram}`} size="sm" variant={dark ? "inverse" : "primary"}>
+            <TelegramIcon className="text-[1.1em]" />
+            <span className="max-sm:hidden">{copy.action}</span>
+            {/* On the narrowest phones there is room for the icon alone. */}
+            <span className="max-[23.75rem]:sr-only sm:hidden">{copy.actionShort}</span>
+          </ButtonLink>
+        </div>
       </div>
     </header>
   );

@@ -1,10 +1,10 @@
-import { heroFacts } from "@/content/hero";
+import { PAPER_FLOOR } from "@/lib/paper-marks";
 
 /** One pass of the facts; the ticker shows two so the loop has no seam. */
-function Facts({ hidden }: { hidden?: boolean }) {
+function Facts({ facts, hidden }: { facts: string[]; hidden?: boolean }) {
   return (
     <ul aria-hidden={hidden} className="flex shrink-0 items-center">
-      {heroFacts.map((fact) => (
+      {facts.map((fact) => (
         <li key={fact} className="flex items-center gap-8 pr-8 text-sm font-medium whitespace-nowrap text-white/80">
           {fact}
           <span aria-hidden="true" className="size-1 rounded-full bg-white/40" />
@@ -15,12 +15,15 @@ function Facts({ hidden }: { hidden?: boolean }) {
 }
 
 /** A slow band of short facts along the bottom of the hero. Pauses on hover. */
-export function FactTicker() {
+export function FactTicker({ facts }: { facts: string[] }) {
   return (
-    <div className="group relative z-30 overflow-hidden border-t border-white/12 py-4 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
+    <div
+      {...PAPER_FLOOR}
+      className="group relative z-30 overflow-hidden border-t border-white/12 py-4 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]"
+    >
       <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused]">
-        <Facts />
-        <Facts hidden />
+        <Facts facts={facts} />
+        <Facts facts={facts} hidden />
       </div>
     </div>
   );

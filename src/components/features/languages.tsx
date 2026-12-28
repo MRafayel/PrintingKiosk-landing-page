@@ -2,13 +2,12 @@
 
 import { AnimatePresence, motion, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { features } from "@/content/features";
+import { useContent } from "@/content/content-provider";
+import { kioskLanguages } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 import { usePageVisible } from "@/lib/use-page-visible";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
-
-const copy = features.languages;
 
 /** How long each language shows before the next, until the visitor picks one. */
 const HOLD_MS = 2600;
@@ -18,6 +17,7 @@ const HOLD_MS = 2600;
  * screen; once the visitor picks a language it stays on that one.
  */
 export function Languages() {
+  const copy = useContent().features.languages;
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.5 });
   const pageVisible = usePageVisible();
@@ -28,11 +28,11 @@ export function Languages() {
 
   useEffect(() => {
     if (!cycling) return;
-    const timer = window.setInterval(() => setIndex((current) => (current + 1) % copy.options.length), HOLD_MS);
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % kioskLanguages.length), HOLD_MS);
     return () => window.clearInterval(timer);
   }, [cycling]);
 
-  const option = copy.options[index];
+  const option = kioskLanguages[index];
 
   return (
     <div ref={ref} className="flex w-full max-w-[18rem] flex-col items-center gap-4">
@@ -58,7 +58,7 @@ export function Languages() {
         </AnimatePresence>
       </div>
       <div role="group" aria-label={copy.label} className="flex gap-1.5">
-        {copy.options.map((item, itemIndex) => {
+        {kioskLanguages.map((item, itemIndex) => {
           const selected = itemIndex === index;
           return (
             <button

@@ -21,8 +21,12 @@
  *   bg-accent-soft   blue wash behind highlights
  *
  * Fixed colours: blue, blue-deep, blue-bright, sky, navy, navy-deep, ink,
- * white. Type: text-display (hero h1), text-title (section h2), text-lead,
- * text-eyebrow. Spacing: py-section, h-header, px-gutter; max-w-page.
+ * white. Type: text-display (hero h1), text-title (section h2), text-lead.
+ * Spacing: py-section, h-header, h-footer, px-gutter; max-w-page.
+ *
+ * Type is set for two scripts: Inter for Latin and Cyrillic, with Noto Sans
+ * Armenian behind it for Armenian. Armenian letters are taller and wider,
+ * so large headings in that language get more room (see `:lang(hy)`).
  */
 
 @theme {
@@ -48,10 +52,6 @@
   --text-title--font-weight: 700;
   --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
   --text-lead--line-height: 1.55;
-  --text-eyebrow: 0.75rem;
-  --text-eyebrow--line-height: 1rem;
-  --text-eyebrow--letter-spacing: 0.14em;
-  --text-eyebrow--font-weight: 600;
 
   --radius-*: initial;
   --radius-sm: 0.375rem;
@@ -75,6 +75,8 @@
   --spacing-header-inset: 0.625rem;
   --spacing-header-bar: 3.5rem;
   --spacing-header: calc(var(--spacing-header-inset) + var(--spacing-header-bar));
+  /* Least height of the footer: the last section is this much short of a full screen, so the two fill it together. */
+  --spacing-footer: 5.75rem;
   --spacing-gutter: 1.25rem;
   /* Vertical padding of a section, capped by the viewport height so short,
      wide screens do not spend a whole screen on padding. */
@@ -89,6 +91,14 @@
   --animate-sweep: sweep 2.2s var(--ease-in-out-sine) infinite alternate;
   --animate-pulse-ring: pulse-ring 2.4s var(--ease-out-expo) infinite;
   --animate-bob: bob 7s var(--ease-in-out-sine) infinite alternate;
+  /* The scenes the question icons play as their question opens, once each. Each part is given
+     its start time where it is used. */
+  --animate-icon-draw: icon-draw 620ms var(--ease-in-out-sine) both;
+  --animate-icon-rise: icon-rise 700ms var(--ease-out-expo) both;
+  --animate-icon-wave: icon-wave 520ms var(--ease-out-expo) both;
+  --animate-icon-lean: icon-lean 620ms var(--ease-in-out-sine);
+  --animate-plane-roll: plane-roll 1.4s cubic-bezier(0.45, 0, 0.55, 1);
+  --animate-plane-streak: plane-streak 0.5s linear 2;
 
   @keyframes rise-in {
     from {
@@ -141,10 +151,73 @@
       transform: scale(1.22);
     }
   }
+
+  /* A stroke with `pathLength="1"` and a dash of 1, drawn from its start to its end. It starts a
+     little past fully hidden, so the stroke's round end does not show as a dot. */
+  @keyframes icon-draw {
+    from {
+      stroke-dashoffset: 1.4;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* Up into the phone's screen from below, in the icon's own units. */
+  @keyframes icon-rise {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  }
+
+  @keyframes icon-wave {
+    from {
+      opacity: 0;
+      transform: translateX(-1.5px);
+    }
+  }
+
+  /* The card moves towards the reader and back. */
+  @keyframes icon-lean {
+    40% {
+      transform: translateX(1.2px);
+    }
+  }
+
+  /* The plane rolls about its heading: its wings close and open across that line. */
+  @keyframes plane-roll {
+    0%,
+    100% {
+      transform: rotate(-33deg) scaleY(1) rotate(33deg);
+    }
+    50% {
+      transform: rotate(-33deg) scaleY(0.4) rotate(33deg);
+    }
+  }
+
+  /* A streak of air passing the plane, from ahead of it to behind (in the icon's own units). */
+  @keyframes plane-streak {
+    0% {
+      opacity: 0;
+      transform: translate(7px, -4.5px);
+    }
+    25%,
+    70% {
+      opacity: 0.6;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-7px, 4.5px);
+    }
+  }
 }
 
+/* Screens too short for the whole question stack: `short:` styles apply there. */
+@custom-variant short (@media (height < 50rem));
+
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter), var(--font-armenian), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --color-canvas: var(--theme-canvas);
   --color-tint: var(--theme-tint);
@@ -228,6 +301,14 @@
     text-wrap: pretty;
   }
 
+  /* Armenian: looser tracking and taller lines for the large sizes. */
+  :lang(hy) {
+    --text-display--line-height: 1.12;
+    --text-display--letter-spacing: -0.02em;
+    --text-title--line-height: 1.16;
+    --text-title--letter-spacing: -0.018em;
+  }
+
   :focus-visible {
     outline: 2px solid var(--theme-accent-ink);
     outline-offset: 3px;
@@ -300,9 +381,11 @@
   mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, black 20%, transparent 78%);
 }
 
-/* The hero's backdrop: brand blue falling into navy, lit from the top right. */
+/* The hero's backdrop: brand blue, lit from the top right, falling into the deep navy of the
+   page's other blue bands, so the page as a whole runs from light blue to dark. */
 @utility hero-sky {
   background:
+    linear-gradient(180deg, transparent 46%, rgb(5 35 60 / 0.55) 76%, var(--color-navy-deep) 100%),
     radial-gradient(90% 70% at 82% 8%, rgb(74 173 245 / 0.55) 0%, transparent 60%),
     radial-gradient(70% 60% at 0% 100%, rgb(5 35 60 / 0.75) 0%, transparent 70%),
     linear-gradient(160deg, #0a78cc 0%, #0669b7 34%, #075191 62%, #092f4f 100%);
@@ -321,6 +404,21 @@
   [data-idle="true"] & {
     animation-play-state: paused;
   }
+}
+
+/* The map library's own furniture, brought into the page's type. */
+.maplibregl-map {
+  font-family: inherit;
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 0.6875rem;
+  line-height: 1.6;
+}
+
+.maplibregl-cooperative-gesture-screen {
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 @media (prefers-reduced-motion: reduce) {

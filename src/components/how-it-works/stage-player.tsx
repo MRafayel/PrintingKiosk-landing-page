@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { KIOSK_SIZE, KioskFrame } from "@/components/mock/kiosk-frame";
 import { PHONE_SIZE, PhoneFrame } from "@/components/mock/phone-frame";
-import { stageCopy } from "@/content/how-it-works";
+import { useContent } from "@/content/content-provider";
 import { cn } from "@/lib/cn";
 import { usePhase } from "@/lib/use-phase";
 import type { Stage } from "./stages";
@@ -65,6 +65,7 @@ interface StagePlayerProps {
  * with a new `key` to play a stage from the start.
  */
 export function StagePlayer({ stage, playing, narrow }: StagePlayerProps) {
+  const stageCopy = useContent().how.stage;
   const phase = usePhase(stage.times, playing);
   const layout = narrow ? STAGE_LAYOUT.narrow : STAGE_LAYOUT.wide;
   const showPhone = !narrow || stage.focus === "phone";

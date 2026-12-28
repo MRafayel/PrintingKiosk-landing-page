@@ -8,12 +8,16 @@ type FeatureCardProps = ComponentProps<"article"> & {
   children: ReactNode;
 };
 
-/** One cell of the feature grid: a small live picture, then a title and one sentence. */
+/**
+ * One cell of the feature grid: a small live picture, then a title and one
+ * sentence. The card is always light, whatever the band it sits on.
+ */
 export function FeatureCard({ title, body, children, className, ...props }: FeatureCardProps) {
   return (
     <article
+      data-theme="light"
       className={cn(
-        "group/card flex flex-col overflow-hidden rounded-3xl border border-hairline bg-card shadow-card",
+        "group/card flex flex-col overflow-hidden rounded-3xl border border-hairline bg-card text-fg shadow-card",
         "transition-[box-shadow,translate] duration-300 ease-out-expo hover:-translate-y-0.5 hover:shadow-lift",
         className,
       )}

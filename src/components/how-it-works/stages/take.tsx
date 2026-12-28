@@ -3,12 +3,9 @@
 import { AnimatePresence, motion } from "motion/react";
 import { DoneMark, FileRow, ScreenTitle } from "@/components/mock/parts";
 import { PrinterIcon, TrashIcon } from "@/components/ui/icons";
-import { stageCopy } from "@/content/how-it-works";
+import { useContent } from "@/content/content-provider";
 import { ARRIVE, EASE_OUT_EXPO } from "@/lib/motion";
 import type { Stage, StageScreenProps } from "./types";
-
-const copy = stageCopy.take;
-const [first, second] = stageCopy.files;
 
 /** Script: printing (0), the pages are out (1), the phone's files go (2), all gone (3). */
 const TIMES = [3300, 4400, 5200] as const;
@@ -19,6 +16,7 @@ const SHEETS = 3;
 const SHEET_GAP_SECONDS = 0.85;
 
 function Kiosk({ phase }: StageScreenProps) {
+  const copy = useContent().how.stage.take;
   const done = phase >= 1;
   return (
     <div className="flex h-full flex-col items-center justify-center gap-[16px] px-[16px] text-center">
@@ -75,6 +73,8 @@ function Cabinet() {
 }
 
 function Phone({ phase }: StageScreenProps) {
+  const copy = useContent().how.stage.take;
+  const [first, second] = useContent().how.stage.files;
   return (
     <div className="flex h-full flex-col gap-[10px] px-[13px] pt-[40px]">
       <ul className="flex flex-col gap-[7px]">

@@ -3,11 +3,9 @@
 import { AnimatePresence } from "motion/react";
 import { DoneMark, FileRow, ScreenButton, ScreenTitle, StatusPill } from "@/components/mock/parts";
 import { UploadIcon } from "@/components/ui/icons";
-import { stageCopy } from "@/content/how-it-works";
+import { useContent } from "@/content/content-provider";
+import { plural } from "@/lib/format";
 import type { Stage, StageScreenProps } from "./types";
-
-const copy = stageCopy.choose;
-const [first, second] = stageCopy.files;
 
 /**
  * Script: the button is pressed and the first file starts (1), it lands
@@ -15,11 +13,9 @@ const [first, second] = stageCopy.files;
  */
 const TIMES = [900, 1900, 2900, 3900, 4900] as const;
 
-function pagesLabel(pages: number): string {
-  return `${pages} ${pages === 1 ? "page" : "pages"}`;
-}
-
 function Phone({ phase }: StageScreenProps) {
+  const copy = useContent().how.stage.choose;
+  const [first, second] = useContent().how.stage.files;
   return (
     <div className="flex h-full flex-col gap-[12px] px-[13px] pt-[40px]">
       <ScreenTitle className="text-[15px]">{copy.phoneTitle}</ScreenTitle>
@@ -53,11 +49,14 @@ function Phone({ phase }: StageScreenProps) {
 
 /** The pill a file wears on the kiosk as it goes from sent to checked. */
 function Status({ step }: { step: number }) {
+  const copy = useContent().how.stage.choose;
   if (step >= 2) return <StatusPill tone="solid">{copy.ready}</StatusPill>;
   return <StatusPill>{step === 1 ? copy.checking : copy.sending}</StatusPill>;
 }
 
 function Kiosk({ phase }: StageScreenProps) {
+  const { choose: copy, files, pages } = useContent().how.stage;
+  const [first, second] = files;
   return (
     <div className="flex h-full flex-col gap-[12px] px-[14px] pt-[26px] pb-[14px]">
       <ScreenTitle className="text-center text-[19px]">{copy.kioskTitle}</ScreenTitle>
@@ -67,7 +66,7 @@ function Kiosk({ phase }: StageScreenProps) {
             <FileRow
               key={first.name}
               name={first.name}
-              detail={pagesLabel(first.pages)}
+              detail={plural(first.pages, pages)}
               trailing={<Status step={phase - 2} />}
             />
           ) : null}
@@ -75,7 +74,7 @@ function Kiosk({ phase }: StageScreenProps) {
             <FileRow
               key={second.name}
               name={second.name}
-              detail={pagesLabel(second.pages)}
+              detail={plural(second.pages, pages)}
               trailing={<Status step={phase - 3} />}
             />
           ) : null}

@@ -32,6 +32,22 @@ export function ArrowRightIcon(props: IconProps) {
   );
 }
 
+export function ChevronUpIcon(props: IconProps) {
+  return (
+    <Icon strokeWidth={2.2} {...props}>
+      <path d="m6 14.5 6-6 6 6" />
+    </Icon>
+  );
+}
+
+export function ChevronDownIcon(props: IconProps) {
+  return (
+    <Icon strokeWidth={2.2} {...props}>
+      <path d="m6 9.5 6 6 6-6" />
+    </Icon>
+  );
+}
+
 export function CheckIcon(props: IconProps) {
   return (
     <Icon strokeWidth={2.4} {...props}>
@@ -91,15 +107,6 @@ export function CopyIcon(props: IconProps) {
   );
 }
 
-export function CardIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <rect x="2.5" y="5" width="19" height="14" rx="3" />
-      <path d="M2.5 10h19M6.5 15h4" />
-    </Icon>
-  );
-}
-
 export function UploadIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -121,6 +128,35 @@ export function ContactlessIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M8.5 9.5a4 4 0 0 1 0 5M12 7a8 8 0 0 1 0 10M15.5 4.5a12 12 0 0 1 0 15" />
+    </Icon>
+  );
+}
+
+export function PinIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 21.5s7-6.2 7-11.5a7 7 0 0 0-14 0c0 5.3 7 11.5 7 11.5Z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </Icon>
+  );
+}
+
+/** A crosshair: bring the map back to its subject. */
+export function TargetIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="6.5" />
+      <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" />
+      <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+    </Icon>
+  );
+}
+
+/** An arrow leaving the page: the link opens somewhere else. */
+export function ExternalIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M8 16 17 7M9.5 7H17v7.5" />
     </Icon>
   );
 }

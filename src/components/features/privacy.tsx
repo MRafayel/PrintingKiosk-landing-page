@@ -3,12 +3,10 @@
 import { AnimatePresence, motion, useInView } from "motion/react";
 import { useRef } from "react";
 import { CheckIcon, FileIcon, ShieldIcon, TrashIcon } from "@/components/ui/icons";
-import { features } from "@/content/features";
+import { useContent } from "@/content/content-provider";
 import { ARRIVE } from "@/lib/motion";
 import { usePageVisible } from "@/lib/use-page-visible";
 import { usePhase } from "@/lib/use-phase";
-
-const copy = features.privacy;
 
 /** Script: the file is checked (1), printed (2), then it is gone (3). */
 const TIMES = [1300, 2700, 4100] as const;
@@ -20,6 +18,7 @@ const LOOP_REST_MS = 2400;
  * it rests on "deleted".
  */
 export function Privacy() {
+  const copy = useContent().features.privacy;
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.5 });
   const pageVisible = usePageVisible();

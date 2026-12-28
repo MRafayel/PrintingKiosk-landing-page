@@ -25,7 +25,7 @@ export function Location({ content }: { content: Content["location"] }) {
       />
       <Container>
         <ScrollFade>
-          <SectionHeading title={content.title} titleId={TITLE_ID} lead={content.lead} />
+          <SectionHeading title={content.title} titleId={TITLE_ID} />
           <Reveal className="relative mt-10 sm:mt-14">
             <KioskMap className="h-[22rem] sm:h-[28rem] lg:h-[34rem]" />
             <LocationCard />

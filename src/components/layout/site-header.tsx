@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ButtonLink } from "@/components/ui/button";
-import { TelegramIcon } from "@/components/ui/icons";
+import { TelegramPlane } from "@/components/ui/telegram-plane";
 import { Logo } from "@/components/ui/logo";
 import { useContent } from "@/content/content-provider";
 import { sectionIds } from "@/content/site";
@@ -109,7 +109,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-1.5 sm:gap-2.5">
           <LanguageSwitch />
           <ButtonLink href={`#${sectionIds.telegram}`} size="sm" variant={dark ? "inverse" : "primary"}>
-            <TelegramIcon className="text-[1.1em]" />
+            <TelegramPlane trigger="hover" className="size-[1.3em]" />
             <span className="max-sm:hidden">{copy.action}</span>
             {/* On the narrowest phones there is room for the icon alone. */}
             <span className="max-[23.75rem]:sr-only sm:hidden">{copy.actionShort}</span>

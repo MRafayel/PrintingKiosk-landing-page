@@ -160,23 +160,3 @@ export function ExternalIcon(props: IconProps) {
     </Icon>
   );
 }
-
-/** The Telegram paper plane, filled. */
-export function TelegramIcon(props: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="1em"
-      height="1em"
-      fill="currentColor"
-      aria-hidden="true"
-      focusable="false"
-      {...props}
-    >
-      <path
-        d="M21.4 3.6 2.9 10.8c-.9.4-.9 1 0 1.3l4.6 1.5 1.8 5.5c.2.6.6.7 1.1.3l2.6-2.2 4.7 3.5c.7.4 1.2.2 1.4-.6l3.1-14.9c.3-1.1-.4-1.6-1.2-1.3ZM9.4 14.3l8-6.6-6.3 7.6-.3 3.4Z"
-        fillRule="evenodd"
-      />
-    </svg>
-  );
-}

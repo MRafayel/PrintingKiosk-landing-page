@@ -4,9 +4,10 @@ import { animate, useInView, useMotionValue } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { ArrowRightIcon, ChevronDownIcon, ChevronUpIcon, TelegramIcon } from "@/components/ui/icons";
+import { ArrowRightIcon, ChevronDownIcon, ChevronUpIcon } from "@/components/ui/icons";
 import { ProgressLine } from "@/components/ui/progress-line";
 import { ScrollFade } from "@/components/ui/scroll-fade";
+import { TelegramPlane } from "@/components/ui/telegram-plane";
 import type { Content } from "@/content/schema";
 import { sectionIds, site } from "@/content/site";
 import { cn } from "@/lib/cn";
@@ -41,6 +42,8 @@ function ArrowButton({ label, onClick, children }: { label: string; onClick: () 
 interface FaqStackProps {
   titleId: string;
   content: Content["faq"];
+  /** The label of the button that opens the bot. */
+  botLabel: string;
 }
 
 /**
@@ -64,11 +67,16 @@ interface FaqStackProps {
  *
  * Every answer stays in the page for search engines and screen readers.
  */
-export function FaqStack({ titleId, content }: FaqStackProps) {
+export function FaqStack({ titleId, content, botLabel }: FaqStackProps) {
   const { items } = content;
   const stack = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const [held, setHeld] = useState(false);
+  // The stack waits for the pointer and for the keyboard, tracked apart so one cannot release the
+  // other. Only focus that came from the keyboard counts: a press with the mouse also focuses the
+  // row, and that must not keep the stack waiting once the pointer has gone.
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const held = hovered || focused;
   const inView = useInView(stack, { amount: PLAY_IN_VIEW_AMOUNT });
   const pageVisible = usePageVisible();
   const reduceMotion = useReducedMotion();
@@ -118,14 +126,15 @@ export function FaqStack({ titleId, content }: FaqStackProps) {
         </h2>
         {/* A fixed height, so the buttons below hold still while the cards change: on larger screens,
             what is left of one screen after the header, the buttons and the footer. The arrows stay
-            close to the cards and move with them. */}
+            close to the cards and move with them. On phones the stack rests on the bottom of that
+            space, so the lower arrow is always just above the buttons. */}
         <div
           ref={stack}
-          onPointerEnter={() => setHeld(true)}
-          onPointerLeave={() => setHeld(false)}
-          onFocus={() => setHeld(true)}
-          onBlur={() => setHeld(false)}
-          className="pointer-events-auto mx-auto flex h-[35rem] max-w-[46rem] flex-col items-center justify-center gap-1.5 sm:h-[max(24rem,min(36.5rem,100svh-19rem))]"
+          onPointerEnter={() => setHovered(true)}
+          onPointerLeave={() => setHovered(false)}
+          onFocus={(event) => setFocused(event.target.matches(":focus-visible"))}
+          onBlur={(event) => setFocused(event.currentTarget.contains(event.relatedTarget))}
+          className="pointer-events-auto mx-auto flex h-[35rem] max-w-[46rem] flex-col items-center justify-end gap-1.5 sm:h-[max(24rem,min(36.5rem,100svh-19rem))] sm:justify-center"
         >
           <ArrowButton label={content.previous} onClick={() => step(-1)}>
             <ChevronUpIcon />
@@ -162,9 +171,9 @@ export function FaqStack({ titleId, content }: FaqStackProps) {
                       <dt>
                         <button
                           type="button"
-                          disabled={open}
+                          aria-expanded={open}
                           onClick={() => setActive(index)}
-                          className="flex w-full items-center gap-4 text-left enabled:cursor-pointer"
+                          className={cn("flex w-full items-center gap-4 text-left", !open && "cursor-pointer")}
                         >
                           <FaqMark icon={item.icon} />
                           <span
@@ -197,14 +206,14 @@ export function FaqStack({ titleId, content }: FaqStackProps) {
             <ChevronDownIcon />
           </ArrowButton>
         </div>
-        <div className="pointer-events-auto mx-auto mt-6 flex w-fit max-w-full flex-wrap justify-center gap-3 sm:mt-7">
+        <div className="pointer-events-auto mx-auto mt-4 flex w-fit max-w-full flex-wrap justify-center gap-3 sm:mt-7">
           <ButtonLink href={`#${sectionIds.how}`}>
             {content.how}
             <ArrowRightIcon />
           </ButtonLink>
           <ButtonLink href={site.telegramUrl} variant="ghost">
-            <TelegramIcon className="text-[1.15em]" />
-            {content.telegram}
+            <TelegramPlane trigger="hover" className="size-[1.3em]" />
+            {botLabel}
           </ButtonLink>
         </div>
       </ScrollFade>

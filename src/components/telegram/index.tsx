@@ -1,6 +1,6 @@
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { TelegramIcon } from "@/components/ui/icons";
+import { TelegramPlane } from "@/components/ui/telegram-plane";
 import { Reveal } from "@/components/ui/reveal";
 import { ScrollFade } from "@/components/ui/scroll-fade";
 import { Section } from "@/components/ui/section";
@@ -35,9 +35,9 @@ export function Telegram({ content: telegram }: { content: Content["telegram"] }
                   </li>
                 ))}
               </ol>
-              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 max-sm:flex-col max-sm:text-center">
                 <ButtonLink href={site.telegramUrl}>
-                  <TelegramIcon className="text-[1.15em]" />
+                  <TelegramPlane trigger="hover" className="size-[1.3em]" />
                   {telegram.cta}
                 </ButtonLink>
                 <p className="max-w-[17rem] text-sm text-faint">{telegram.note}</p>

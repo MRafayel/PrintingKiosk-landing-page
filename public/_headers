@@ -1,0 +1,32 @@
+# Response headers for the deployed site. Cloudflare Pages (and Workers static
+# assets) read this file from the root of the published folder; other hosts
+# ignore it and need the same headers set their own way.
+#
+# Content-Security-Policy: only this site's own files may run or load here.
+#   The two exceptions are inline scripts and styles, which the static build
+#   writes into the HTML and which cannot be listed ahead of time, and the
+#   map's street data from tiles.openfreemap.org.
+# X-Frame-Options (and frame-ancestors above): the page may not be shown
+#   inside a frame on another site.
+# X-Content-Type-Options: files are what their type says they are.
+# Referrer-Policy: other sites learn which site a visitor came from, not
+#   which page.
+# Permissions-Policy: the page uses none of these, so nothing running on it
+#   may ask for them.
+# Cross-Origin-Opener-Policy: a window this page opens gets no handle back.
+# Strict-Transport-Security: browsers that have visited once use HTTPS from
+#   then on.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org; worker-src 'self' blob:; child-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), accelerometer=(), gyroscope=(), magnetometer=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000
+
+# Built files carry a hash of their contents in their name, so a browser may
+# keep them for good.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

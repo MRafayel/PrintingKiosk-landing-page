@@ -102,7 +102,6 @@ export interface Content {
     title: string;
     playground: {
       title: string;
-      body: string;
       sidesLabel: string;
       sides: [string, string];
       copiesLabel: string;
@@ -144,7 +143,6 @@ export interface Content {
   };
   location: {
     title: string;
-    lead: string;
     /** The building the kiosk stands in, and its street address. */
     place: string;
     address: string;
@@ -171,9 +169,8 @@ export interface Content {
     /** Accessible names of the arrows above and below the questions. */
     previous: string;
     next: string;
-    /** The two buttons under the questions: back to the steps, and out to the bot. */
+    /** The button under the questions that leads back to the steps. The one beside it, to the bot, is `telegram.cta`. */
     how: string;
-    telegram: string;
   };
   footer: { note: string };
 }

@@ -1,5 +1,5 @@
 import { PaperSheet } from "@/components/ui/paper-sheet";
-import { SectionSeam } from "@/components/ui/section";
+import { SEAM_CLASS, seamStyle } from "@/components/ui/section";
 import type { Content } from "@/content/schema";
 import { sectionIds } from "@/content/site";
 import { FaqStack } from "./faq-stack";
@@ -23,15 +23,21 @@ const PAGES = [
  * On wide screens a few loose pages float at the sides; they print
  * themselves full when hovered (see <PaperSheet>).
  */
-export function Faq({ content }: { content: Content["faq"] }) {
+interface FaqProps {
+  content: Content["faq"];
+  /** The label of the button that opens the bot: the same words as in the Telegram section. */
+  botLabel: string;
+}
+
+export function Faq({ content, botLabel }: FaqProps) {
   return (
     <section
       id={sectionIds.faq}
       data-theme="light"
       aria-labelledby={TITLE_ID}
-      className="relative isolate flex min-h-[calc(100svh-var(--spacing-footer))] items-center overflow-clip bg-canvas pt-[calc(var(--spacing-header)+1rem)] pb-8 text-fg"
+      className={`relative isolate flex min-h-[calc(100svh-var(--spacing-footer))] items-center overflow-clip bg-canvas pt-[calc(var(--spacing-header)+1rem)] pb-8 text-fg ${SEAM_CLASS}`}
+      style={seamStyle("navy")}
     >
-      <SectionSeam from="navy" />
       {/* A soft blue light behind the stack. */}
       <div
         aria-hidden="true"
@@ -52,7 +58,7 @@ export function Faq({ content }: { content: Content["faq"] }) {
           />
         ))}
       </div>
-      <FaqStack titleId={TITLE_ID} content={content} />
+      <FaqStack titleId={TITLE_ID} content={content} botLabel={botLabel} />
     </section>
   );
 }

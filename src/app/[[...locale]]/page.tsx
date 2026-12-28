@@ -38,7 +38,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale?: 
         <Features content={content.features} />
         <Telegram content={content.telegram} />
         <Location content={content.location} />
-        <Faq content={content.faq} />
+        <Faq content={content.faq} botLabel={content.telegram.cta} />
       </main>
       <SiteFooter content={content} />
     </ContentProvider>

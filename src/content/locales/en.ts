@@ -126,7 +126,6 @@ export const en: Content = {
     title: "Made to be quick and quiet.",
     playground: {
       title: "Set it your way",
-      body: "Try it: the kiosk shows the same choices.",
       sidesLabel: "Paper sides",
       sides: ["Single-sided", "Double-sided"],
       copiesLabel: "Copies",
@@ -192,7 +191,6 @@ export const en: Content = {
   },
   location: {
     title: "Here we are.",
-    lead: "The kiosk is at the European University of Armenia.",
     place: "European University of Armenia",
     address: "10 Davit Anhaght St, Yerevan",
     copyAddress: "Copy address",
@@ -251,7 +249,6 @@ export const en: Content = {
     previous: "Previous question",
     next: "Next question",
     how: "See how it works",
-    telegram: "Open the Telegram bot",
   },
   footer: {
     note: "Self-service document printing.",

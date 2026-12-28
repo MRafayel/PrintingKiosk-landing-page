@@ -29,7 +29,7 @@ export function Features({ content: features }: { content: Content["features"] }
           <SectionHeading title={features.title} titleId={TITLE_ID} />
           <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-4 sm:mt-14 sm:gap-5 md:grid-cols-2 lg:grid-cols-6">
             <Reveal className="md:col-span-2 lg:col-span-4">
-              <FeatureCard title={features.playground.title} body={features.playground.body} className="h-full">
+              <FeatureCard title={features.playground.title} className="h-full">
                 <Playground />
               </FeatureCard>
             </Reveal>

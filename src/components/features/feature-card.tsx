@@ -3,14 +3,15 @@ import { cn } from "@/lib/cn";
 
 type FeatureCardProps = ComponentProps<"article"> & {
   title: string;
-  body: string;
+  /** One sentence under the title; a card whose picture says it all has none. */
+  body?: string;
   /** The card's small live picture. */
   children: ReactNode;
 };
 
 /**
- * One cell of the feature grid: a small live picture, then a title and one
- * sentence. The card is always light, whatever the band it sits on.
+ * One cell of the feature grid: a small live picture, then a title and,
+ * usually, one sentence. The card is always light, whatever the band it sits on.
  */
 export function FeatureCard({ title, body, children, className, ...props }: FeatureCardProps) {
   return (
@@ -27,8 +28,8 @@ export function FeatureCard({ title, body, children, className, ...props }: Feat
         {children}
       </div>
       <div className="border-t border-hairline p-6 sm:p-7">
-        <h3 className="text-xl font-semibold tracking-[-0.025em]">{title}</h3>
-        <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">{body}</p>
+        <h3 className="text-[1.0625rem] font-semibold tracking-[-0.025em] sm:text-xl">{title}</h3>
+        {body ? <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">{body}</p> : null}
       </div>
     </article>
   );

@@ -1,7 +1,8 @@
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { TelegramPlane } from "@/components/ui/telegram-plane";
 import { ScrollFade } from "@/components/ui/scroll-fade";
-import { ArrowRightIcon, TelegramIcon } from "@/components/ui/icons";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import type { Content } from "@/content/schema";
 import { sectionIds } from "@/content/site";
 import { PAPER_GUARD, PAPER_OBSTACLE } from "@/lib/paper-marks";
@@ -39,13 +40,13 @@ export function Hero({ content }: { content: Content["hero"] }) {
               <HeroHeadline id={TITLE_ID} headline={content.headline} />
               <p className="mt-7 max-w-[34rem] text-lead text-muted">{content.lead}</p>
             </div>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-9 flex flex-wrap gap-3 max-sm:w-full max-sm:flex-col max-sm:items-center">
               <ButtonLink href={`#${sectionIds.how}`} variant="inverse" {...PAPER_OBSTACLE}>
                 {content.primary}
                 <ArrowRightIcon />
               </ButtonLink>
               <ButtonLink href={`#${sectionIds.telegram}`} variant="ghost" {...PAPER_OBSTACLE}>
-                <TelegramIcon className="text-[1.15em]" />
+                <TelegramPlane trigger="hover" className="size-[1.3em]" />
                 {content.secondary}
               </ButtonLink>
             </div>

@@ -40,17 +40,16 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
   const locale = localeFromSegments((await params).locale);
   if (!locale) return {};
   const { meta } = getContent(locale);
-  const title = `${site.name} — ${meta.tagline}`;
-
   return {
-    title,
+    // The browser tab shows the name alone; link previews add the tagline.
+    title: site.name,
     description: meta.description,
     applicationName: site.name,
     openGraph: {
       type: "website",
       siteName: site.name,
       locale: OPEN_GRAPH_LOCALES[locale],
-      title,
+      title: `${site.name} — ${meta.tagline}`,
       description: meta.description,
     },
   };

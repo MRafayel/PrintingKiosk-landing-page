@@ -112,7 +112,6 @@ export interface Content {
       sheets: Plural;
       /** How many sheets double-sided printing saves; `{count}` is the number. */
       saved: Plural;
-      paper: string;
     };
     speed: { title: string; body: string; stages: [string, string, string, string]; unit: string };
     privacy: { title: string; body: string; file: string; checked: string; printed: string; deleted: string };
@@ -174,5 +173,4 @@ export interface Content {
   };
   /** The page shown for an address that matches nothing: one line and the button home. */
   notFound: { title: string; home: string };
-  footer: { note: string };
 }

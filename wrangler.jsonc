@@ -5,8 +5,8 @@
 // tries to set it up as a server-rendered app, which this is not, and the
 // deploy fails.
 {
-  // If the project on Cloudflare has another name, Cloudflare uses that one.
-  "name": "landing-page",
+  // Must be the project's name on Cloudflare, or every build warns about the mismatch.
+  "name": "printingkiosk-landing-page",
   "compatibility_date": "2026-12-28",
   "assets": {
     "directory": "./out",

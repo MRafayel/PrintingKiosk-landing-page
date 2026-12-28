@@ -2,7 +2,7 @@
  * Facts that are the same in every language. The brand name, the bot
  * address and where the kiosk stands live here and nowhere else.
  */
-const YANDEX_MAPS_URL = "https://yandex.com/maps/?pt=44.52978,40.20287&z=17&l=map";
+const YANDEX_MAPS_URL = "https://yandex.com/maps/-/CXxyu-Ir";
 
 export const site = {
   name: "EasyPrint",

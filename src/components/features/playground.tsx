@@ -105,8 +105,6 @@ export function Playground() {
             </button>
           </span>
         </div>
-
-        <p className="text-[0.8125rem] text-faint">{copy.paper}</p>
       </div>
 
       <div className="flex flex-col items-center gap-5">

@@ -8,12 +8,20 @@ import { EASE_OUT_EXPO, SNAPPY_SPRING } from "@/lib/motion";
 import { usePageVisible } from "@/lib/use-page-visible";
 import { usePhase } from "@/lib/use-phase";
 
-/** Script: the card reaches the terminal (1), paid (2), the receipt comes out (3). */
-const TIMES = [900, 1900, 2900] as const;
+/** Script: the card reaches the terminal and is read (1), the payment is accepted (2), the receipt comes out (3). */
+const TIMES = [900, 2500, 3500] as const;
 const LOOP_REST_MS = 2600;
+/** The contactless field: how many waves leave the terminal while it reads the card, and how they are spaced. */
+const WAVES = [0, 1, 2] as const;
+const WAVE_SECONDS = 1.2;
+const WAVE_GAP_SECONDS = 0.3;
+/** The waves start once the card has arrived. */
+const CARD_ARRIVES_SECONDS = 0.35;
 
 /**
- * A card tapped on the terminal, then a receipt. Loops while on screen;
+ * A card held to the terminal: waves spread from the terminal while it
+ * reads the card, one wider flash says the payment went through, the
+ * terminal shows a tick, and a receipt follows. Loops while on screen;
  * under reduced motion it rests on the receipt.
  */
 export function Payment() {
@@ -22,6 +30,7 @@ export function Payment() {
   const inView = useInView(ref, { amount: 0.5 });
   const pageVisible = usePageVisible();
   const phase = usePhase(TIMES, inView && pageVisible, LOOP_REST_MS);
+  const reading = phase === 1;
   const paid = phase >= 2;
 
   return (
@@ -50,7 +59,7 @@ export function Payment() {
         className="absolute top-1/2 left-1/2 z-20 -mt-7 flex h-14 w-[5.5rem] flex-col justify-between rounded-xl bg-[linear-gradient(135deg,#2b95e6,#0669b7)] p-2.5 shadow-lift"
         initial={false}
         animate={
-          phase === 1 || phase === 2
+          reading
             ? { x: -96, y: -8, rotate: -8, opacity: 1 }
             : { x: -168, y: 26, rotate: -20, opacity: phase === 0 ? 1 : 0 }
         }
@@ -59,6 +68,35 @@ export function Payment() {
         <span className="h-2.5 w-4 rounded-[3px] bg-white/80" />
         <span className="h-1 w-12 rounded-full bg-white/60" />
       </motion.span>
+
+      {/* The contactless field, over the terminal's screen where the card is held, and in front of the card. */}
+      <span className="pointer-events-none absolute top-1/2 left-1/2 z-30 size-12 -translate-x-[calc(50%+1.25rem)] -translate-y-[calc(50%+1.375rem)]">
+        {reading
+          ? WAVES.map((wave) => (
+              <motion.span
+                key={wave}
+                className="absolute inset-0 rounded-full border-[2.5px] border-[#cfe8ff] shadow-[0_0_0.5rem_rgb(43_149_230/0.55)]"
+                initial={{ scale: 0.4, opacity: 0 }}
+                animate={{ scale: [0.4, 2.2], opacity: [0.95, 0] }}
+                transition={{
+                  duration: WAVE_SECONDS,
+                  ease: "easeOut",
+                  delay: CARD_ARRIVES_SECONDS + wave * WAVE_GAP_SECONDS,
+                  repeat: Infinity,
+                }}
+              />
+            ))
+          : null}
+        {/* Accepted: one wider, brighter flash. */}
+        {phase === 2 ? (
+          <motion.span
+            className="absolute inset-0 rounded-full bg-[#cfe8ff]"
+            initial={{ scale: 0.5, opacity: 0.75 }}
+            animate={{ scale: 2.8, opacity: 0 }}
+            transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
+          />
+        ) : null}
+      </span>
 
       {/* The receipt. */}
       <motion.div

@@ -86,7 +86,7 @@
   --ease-in-out-sine: cubic-bezier(0.37, 0, 0.63, 1);
 
   --animate-rise-in: rise-in 800ms var(--ease-out-expo) both;
-  --animate-marquee: marquee 38s linear infinite;
+  --animate-marquee: marquee 30s linear infinite;
   --animate-caret: caret-blink 1.1s steps(1) infinite;
   --animate-sweep: sweep 2.2s var(--ease-in-out-sine) infinite alternate;
   --animate-pulse-ring: pulse-ring 2.4s var(--ease-out-expo) infinite;
@@ -111,9 +111,10 @@
     }
   }
 
+  /* A row of identical copies slides left by exactly one of them, then starts again unseen. */
   @keyframes marquee {
     to {
-      transform: translateX(-50%);
+      transform: translateX(calc(-100% / var(--marquee-copies, 2)));
     }
   }
 

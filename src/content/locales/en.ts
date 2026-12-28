@@ -44,8 +44,6 @@ export const en: Content = {
       "PDF and Word",
       "A4, black and white",
       "Pay by card",
-      "Receipt on your phone",
-      "Հայերեն · Русский · English",
       "Files deleted after printing",
       "One side or two",
     ],
@@ -135,7 +133,6 @@ export const en: Content = {
       copies: ["{count} copy", "{count} copies"],
       sheets: ["{count} sheet", "{count} sheets"],
       saved: ["Double-sided uses {count} fewer sheet.", "Double-sided uses {count} fewer sheets."],
-      paper: "A4 · black & white",
     },
     speed: {
       title: "About a minute",
@@ -253,8 +250,5 @@ export const en: Content = {
   notFound: {
     title: "Page not found",
     home: "Home page",
-  },
-  footer: {
-    note: "Self-service document printing.",
   },
 };
